@@ -1,17 +1,24 @@
 import { navItems, profile, socials } from '../data/content'
 import { Icon } from './Icon'
-import { Reveal } from './Reveal'
 
 export function Footer() {
   const year = new Date().getFullYear()
+  const initials = profile.firstName[0] + profile.lastName[0]
 
   return (
     <footer className="footer">
       <div className="shell">
-        <Reveal className="footer__inner">
-          <div className="footer__brand">
-            {profile.shortName}&rsquo;s Web
-            <span>{profile.tagline}</span>
+        <div className="footer__top">
+          <div>
+            <div className="footer__brand">
+              <span className="nav__mark">{initials}</span>
+              {profile.firstName} <em style={{ fontStyle: 'normal', color: 'var(--text-dim)' }}>
+                {profile.lastName}
+              </em>
+            </div>
+            <p className="footer__tagline">
+              Information Systems student, front-end builder. Butuan City, Philippines.
+            </p>
           </div>
 
           <nav className="footer__links" aria-label="Footer">
@@ -22,7 +29,7 @@ export function Footer() {
             ))}
           </nav>
 
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="footer__socials">
             {socials.map((social) => (
               <a
                 key={social.label}
@@ -35,14 +42,17 @@ export function Footer() {
                 <Icon name={social.icon} size={16} />
               </a>
             ))}
+            <a className="icon-btn" href={`mailto:${profile.email}`} aria-label="Email">
+              <Icon name="mail" size={16} />
+            </a>
           </div>
-        </Reveal>
+        </div>
 
         <div className="footer__base">
           <span>
-            &copy; {year} {profile.name}. All rights reserved.
+            © {year} {profile.name}
           </span>
-          <span>Built with React, TypeScript &amp; Framer Motion.</span>
+          <span>React · TypeScript · Framer Motion</span>
         </div>
       </div>
     </footer>

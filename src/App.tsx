@@ -1,35 +1,33 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { About } from './components/About'
-import { Backdrop } from './components/Backdrop'
-import { Certificates } from './components/Certificates'
+import { Capabilities } from './components/Capabilities'
 import { Contact } from './components/Contact'
-import { Cursor } from './components/Cursor'
-import { Education } from './components/Education'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Lightbox } from './components/Lightbox'
 import type { LightboxItem, LightboxState } from './components/Lightbox'
-import { Marquee } from './components/Marquee'
 import { Nav } from './components/Nav'
+import { Preloader } from './components/Preloader'
+import { Records } from './components/Records'
 import { Skills } from './components/Skills'
 import { ToTop } from './components/ToTop'
 import { Work } from './components/Work'
 import { navItems } from './data/content'
 import { useScrollSpy } from './hooks/useScrollSpy'
-import { Preloader } from './components/Preloader'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
 
-  const ids = useMemo(() => navItems.map((item) => item.id), [])
+  // 'home' is spied but not a nav link, so nothing is highlighted at the top.
+  const ids = useMemo(() => ['home', ...navItems.map((item) => item.id)], [])
   const active = useScrollSpy(ids)
 
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
+    stiffness: 130,
+    damping: 28,
     restDelta: 0.001,
   })
 
@@ -49,20 +47,17 @@ export default function App() {
         {loading && <Preloader key="preloader" onDone={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <Backdrop />
-      <Cursor />
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
 
       <Nav active={active} />
 
-      <main style={{ position: 'relative', zIndex: 2 }}>
+      <main>
         <Hero />
-        <Marquee />
-        <About />
+        <Capabilities onOpen={openLightbox} />
         <Skills />
-        <Education />
-        <Certificates onOpen={openLightbox} />
+        <Records />
         <Work onOpen={openLightbox} />
+        <About />
         <Contact />
       </main>
 

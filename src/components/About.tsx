@@ -1,93 +1,83 @@
-import { motion } from 'framer-motion'
-import { interests, profile, quickFacts, stats } from '../data/content'
-import { Counter } from './Counter'
-import { Icon } from './Icon'
+import { profile, quickFacts, tech } from '../data/content'
 import { Reveal } from './Reveal'
 
 export function About() {
   return (
-    <section id="about" className="section section--tint">
-      <div className="shell">
-        <Reveal className="section-head">
-          <span className="eyebrow">About me</span>
-          <h2>
-            Pure grind, discipline <span className="gradient-text">&amp; hard work</span>
-          </h2>
-          <p>
-            A student who would rather ship one careful thing than five rushed ones. Here is
-            the short version.
-          </p>
-        </Reveal>
-
-        <div className="about__grid">
+    <>
+      <section className="section">
+        <div className="shell about">
           <Reveal direction="right" className="about__media">
-            <div className="about__media-shot">
+            <div className="about__shot">
               <img src={profile.portrait} alt={profile.name} loading="lazy" />
-            </div>
-            <div className="about__media-tag">
-              <strong>{profile.name}</strong>
-              <span>Information Systems &middot; Caraga State University</span>
             </div>
           </Reveal>
 
-          <div className="about__body">
-            {profile.bio.map((paragraph, index) => (
-              <Reveal key={paragraph.slice(0, 24)} delay={0.08 * index}>
-                <p>{paragraph}</p>
-              </Reveal>
-            ))}
+          <div>
+            <Reveal>
+              <span className="mono-label">Who I am</span>
+              <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
+                Pure grind, discipline <span className="dim-text">&amp; hard work</span>
+              </h2>
+            </Reveal>
 
-            <ul className="facts">
-              {quickFacts.map((fact, index) => (
-                <Reveal as="li" key={fact.label} className="fact" delay={0.05 * index}>
-                  <span className="fact__icon">
-                    <Icon name={fact.icon} size={17} />
-                  </span>
-                  <span>
-                    <span className="fact__label">{fact.label}</span>
-                    <span className="fact__value">{fact.value}</span>
-                  </span>
-                </Reveal>
-              ))}
-            </ul>
+            <div className="about__body" style={{ marginTop: 22 }}>
+              <Reveal delay={0.05}>
+                <p>
+                  I am a Bachelor of Science in Information Systems student at Caraga State
+                  University, based in Butuan City. My work sits where business systems,
+                  finance and interface design overlap.
+                </p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p>
+                  I have carried honors from elementary through senior high, and I bring the
+                  same consistency to everything I build: readable code, considered layouts,
+                  and interfaces that respect the person on the other side of the screen.
+                </p>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <p>
+                  Outside the degree I follow markets closely — reading the numbers behind a
+                  product keeps me honest about whether the thing being built is worth
+                  building.
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.2}>
+              <dl className="facts">
+                {quickFacts.map((fact) => (
+                  <div className="fact" key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
         </div>
+      </section>
 
-        <div className="stats">
-          {stats.map((stat, index) => (
-            <Reveal key={stat.label} delay={0.07 * index}>
-              <motion.div className="stat" whileHover={{ y: -5 }}>
-                <div className="stat__value">
-                  <Counter to={stat.value} suffix={stat.suffix} />
-                </div>
-                <div className="stat__label">{stat.label}</div>
-              </motion.div>
-            </Reveal>
-          ))}
-        </div>
+      <section className="section section--raise" style={{ paddingBlock: 'clamp(64px, 8vw, 96px)' }}>
+        <div className="shell">
+          <Reveal className="section-head section-head--center" >
+            <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.2rem)', marginTop: 0 }}>
+              Works with
+            </h2>
+            <p>The stack I build in today, and the tools I keep sharp alongside it.</p>
+          </Reveal>
 
-        <Reveal className="section-head section-head--spaced" delay={0.05}>
-          <span className="eyebrow">What drives me</span>
-          <h2>I&rsquo;m into learning</h2>
-        </Reveal>
-
-        <div className="interests">
-          {interests.map((item, index) => (
-            <Reveal key={item.title} delay={0.07 * index} direction="up">
-              <div className="interest">
-                <span
-                  className="interest__icon"
-                  style={{ background: `${item.color}1f`, color: item.color }}
-                >
-                  <Icon name={item.icon} size={20} />
+          <Reveal delay={0.06}>
+            <div className="tech-row" style={{ marginTop: 0 }}>
+              {tech.map((mark) => (
+                <span className="tech-mark" key={mark}>
+                  {mark}
                 </span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </Reveal>
-          ))}
+              ))}
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

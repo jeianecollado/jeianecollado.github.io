@@ -1,16 +1,32 @@
-import { motion } from 'framer-motion'
-import { contactChannels, socials } from '../data/content'
+import type { FormEvent } from 'react'
+import { useState } from 'react'
+import { contactChannels, profile } from '../data/content'
 import { Icon } from './Icon'
 import { Reveal } from './Reveal'
 
 export function Contact() {
+  const [from, setFrom] = useState('')
+
+  /**
+   * There is no backend, so the form hands off to the visitor's mail client
+   * with their address already quoted in the body. Nothing is silently dropped.
+   */
+  const send = (event: FormEvent) => {
+    event.preventDefault()
+    const subject = encodeURIComponent('Project enquiry')
+    const body = encodeURIComponent(
+      from ? `Hi Jeiane,\n\n\n\n— Reply to me at: ${from}` : 'Hi Jeiane,\n\n',
+    )
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+  }
+
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section--grid cta">
       <div className="shell">
-        <Reveal className="section-head">
-          <span className="eyebrow">Contact</span>
+        <Reveal>
           <h2>
-            Let&rsquo;s build <span className="gradient-text">something together</span>
+            Ready to <span className="fade-text">build</span>
+            <span className="dim-text"> ?</span>
           </h2>
           <p>
             Internships, freelance front-end work, or a project you want a second pair of hands
@@ -18,75 +34,44 @@ export function Contact() {
           </p>
         </Reveal>
 
-        <div className="contact__grid">
-          <div className="channels">
-            {contactChannels.map((channel, index) => {
-              const inner = (
-                <>
-                  <span className="channel__icon">
-                    <Icon name={channel.icon} size={19} />
-                  </span>
-                  <span>
-                    <span className="channel__label">{channel.label}</span>
-                    <span className="channel__value">{channel.value}</span>
-                  </span>
-                </>
-              )
+        <Reveal delay={0.08}>
+          <form className="cta__form" onSubmit={send}>
+            <label htmlFor="from" className="sr-only">
+              Your email address
+            </label>
+            <input
+              id="from"
+              type="email"
+              value={from}
+              onChange={(event) => setFrom(event.target.value)}
+              placeholder="Enter your email address"
+              autoComplete="email"
+            />
+            <button type="submit" className="btn btn--solid btn--sm">
+              Email me
+            </button>
+          </form>
 
-              return (
-                <Reveal key={channel.label} delay={0.06 * index} direction="right">
-                  {channel.href ? (
-                    <a className="channel" href={channel.href}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <div className="channel">{inner}</div>
-                  )}
-                </Reveal>
-              )
-            })}
+          <p className="cta__note">Opens your mail app · Usually replies within a day</p>
+        </Reveal>
+
+        <Reveal delay={0.14}>
+          <div className="cta__channels">
+            {contactChannels.map((channel) =>
+              channel.href ? (
+                <a className="channel" href={channel.href} key={channel.label}>
+                  <Icon name={channel.icon} size={16} />
+                  {channel.value}
+                </a>
+              ) : (
+                <span className="channel" key={channel.label}>
+                  <Icon name={channel.icon} size={16} />
+                  {channel.value}
+                </span>
+              ),
+            )}
           </div>
-
-          <Reveal direction="left" delay={0.1}>
-            <div className="contact__cta">
-              <h3>
-                Available for work in <span className="gradient-text">2026</span>
-              </h3>
-              <p>
-                Tell me what you are building and where you are stuck. I reply to every message
-                that is not a bot.
-              </p>
-
-              <motion.a
-                className="btn btn--primary"
-                href="mailto:jeianezach@gmail.com?subject=Project%20enquiry"
-                whileHover={{ y: -3, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Email me
-                <Icon name="arrowRight" size={17} />
-              </motion.a>
-
-              <div className="contact__note">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span>Or find me on</span>
-                  {socials.map((social) => (
-                    <a
-                      key={social.label}
-                      className="icon-btn"
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={social.label}
-                    >
-                      <Icon name={social.icon} size={16} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

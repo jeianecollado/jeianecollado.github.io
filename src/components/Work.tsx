@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { ProjectTag } from '../data/content'
 import { project, projectTags } from '../data/content'
 import type { LightboxItem } from './Lightbox'
@@ -11,7 +11,10 @@ interface WorkProps {
   onOpen: (items: LightboxItem[], index: number) => void
 }
 
+const ease = [0.22, 1, 0.36, 1] as const
+
 export function Work({ onOpen }: WorkProps) {
+  const reduced = useReducedMotion()
   const [filter, setFilter] = useState<Filter>('All')
   const filters: Filter[] = useMemo(() => ['All', ...projectTags], [])
 
@@ -20,30 +23,76 @@ export function Work({ onOpen }: WorkProps) {
     [filter],
   )
 
-  return (
-    <section id="work" className="section section--tint">
-      <div className="shell">
-        <div className="work__intro">
-          <Reveal className="section-head">
-            <span className="eyebrow">Selected work</span>
-            <h2>
-              {project.name} &mdash; <span className="gradient-text">{project.role}</span>
-            </h2>
-            <p>{project.summary}</p>
-          </Reveal>
+  // One representative screen per flow, fanned out in the panel.
+  const fan = [project.shots[3], project.shots[0], project.shots[8]]
 
-          <Reveal delay={0.12} direction="left">
-            <div>
-              <span className="work__focus-label">Focus</span>
-              <div className="work__stack">
-                {project.stack.map((item) => (
-                  <span className="chip" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
+  return (
+    <section id="work" className="section section--grid">
+      <div className="shell">
+        <div className="case">
+          <Reveal direction="right" className="case__panel">
+            <span className="case__orbit case__orbit--a" aria-hidden="true" />
+            <span className="case__orbit case__orbit--b" aria-hidden="true" />
+
+            <div className="case__fan">
+              {fan.map((shot, index) => (
+                /*
+                 * Framer writes `transform`, so the fan's rotation has to live
+                 * on an inner element or it gets overwritten on every frame.
+                 */
+                <motion.div
+                  key={shot.src}
+                  className={`case__slot case__slot--${['l', 'c', 'r'][index]}`}
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.75, delay: 0.1 + index * 0.12, ease }}
+                >
+                  <div
+                    className={`case__phone case__phone--${['l', 'c', 'r'][index]}${
+                      !reduced && index === 1 ? ' is-floating' : ''
+                    }`}
+                  >
+                    <img src={shot.src} alt={shot.title} loading="lazy" />
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </Reveal>
+
+          <div>
+            <Reveal>
+              <span className="mono-label mono-label--blue">{project.eyebrow}</span>
+              <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
+                {project.name} <span className="dim-text">&mdash; {project.role}</span>
+              </h2>
+              <p
+                style={{
+                  marginTop: 18,
+                  color: 'var(--text-muted)',
+                  fontSize: '1.02rem',
+                  maxWidth: '52ch',
+                }}
+              >
+                {project.summary}
+              </p>
+            </Reveal>
+
+            <div className="case__steps">
+              {project.steps.map((step, index) => (
+                <Reveal key={step.index} delay={0.08 + index * 0.07} className="step">
+                  <span className="step__num">{step.index}</span>
+                  <div>
+                    <h3>
+                      {step.title}
+                      {step.pill && <span className="step__pill">{step.pill}</span>}
+                    </h3>
+                    <p>{step.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
 
         <Reveal>
@@ -61,7 +110,7 @@ export function Work({ onOpen }: WorkProps) {
                   <motion.span
                     layoutId="filter-bg"
                     className="filter__bg"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                   />
                 )}
                 <span className="filter__label">{item}</span>
@@ -79,15 +128,15 @@ export function Work({ onOpen }: WorkProps) {
                 key={shot.src}
                 className="shot"
                 onClick={() => onOpen(shown, position)}
-                initial={{ opacity: 0, scale: 0.9, y: 22 }}
+                initial={{ opacity: 0, scale: 0.92, y: 18 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92 }}
+                exit={{ opacity: 0, scale: 0.94 }}
                 transition={{
-                  duration: 0.45,
-                  delay: Math.min(position * 0.045, 0.3),
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.42,
+                  delay: Math.min(position * 0.04, 0.28),
+                  ease,
                 }}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -5 }}
                 aria-label={`Open ${shot.title}`}
               >
                 <img src={shot.src} alt={shot.title} loading="lazy" />

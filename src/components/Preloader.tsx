@@ -40,7 +40,7 @@ export function Preloader({ onDone }: PreloaderProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="gradient-text">Jeiane</span> Collado
+          <span className="fade-text">Jeiane Collado</span>
         </motion.div>
 
         <div className="preloader__bar">

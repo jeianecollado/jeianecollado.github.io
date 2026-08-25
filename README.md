@@ -3,6 +3,11 @@
 A React + TypeScript rebuild of [jeianecollado.github.io](https://github.com/jeianecollado/jeianecollado.github.io),
 turned from a six-page Bootstrap template into a single animated scroll experience.
 
+The design follows the [saas-developer.aura.build](https://saas-developer.aura.build/)
+reference: true black, monochrome, Geist, hairline-bordered cards, monospace
+micro-labels, and product-surface mockups (a code editor and a terminal) instead
+of stock imagery. All the content is Jeiane's own.
+
 The original template is kept untouched in [`../source/`](../source) for reference.
 
 ---
@@ -15,10 +20,11 @@ The original template is kept untouched in [`../source/`](../source) for referen
 | Build | Vite 5 |
 | Animation | Framer Motion 11 |
 | Styling | Hand-written CSS with design tokens — no UI framework |
+| Type | Geist + Geist Mono (Google Fonts) |
 | Icons | Inline SVG set (`src/components/Icon.tsx`) — no icon font |
 
-No Bootstrap, no jQuery, no AOS, no Swiper, no GLightbox. The whole page is
-~97 kB gzipped and makes one external request (Google Fonts).
+No Bootstrap, no jQuery, no AOS, no Swiper, no GLightbox. ~98 kB gzipped, one
+external request (Google Fonts).
 
 ---
 
@@ -41,48 +47,44 @@ npm run preview   # serve dist/ locally
 ## Editing the content
 
 **Every piece of copy lives in [`src/data/content.ts`](src/data/content.ts).**
-Change the name, bio, skills, education, certificates, project captions or
-contact details there and the whole page updates — no component edits needed.
+That includes the hero headline, the fake `profile.ts` shown in the editor mock,
+the terminal lines, skills, education records, case-study steps and contact
+details. Change it there and the whole page updates — no component edits needed.
 
 Images live in `public/img/` and are referenced with relative `./img/…` paths so
 the build works from any directory on a static host.
 
 ---
 
-## What changed from the original
+## Page structure
 
-**Structure**
-- Six separate HTML pages → one page with seven anchored sections and a
-  scroll-spy nav that highlights the current one.
-- Lorem-ipsum "Features" placeholders replaced with real interests.
-- The 12 raw portfolio screenshots (one was a duplicate) became a titled,
-  captioned, filterable case study for the *Pet Care* app.
+| Section | What it holds |
+|---|---|
+| Hero | Two-tone headline with a vertical white→grey fill, live badge, two CTAs, and a code-editor mock whose `profile.ts` is really about him |
+| What I do | Three bento cards (Interface Design, Front-End Build, Information Systems) with animated footer widgets, then a wide certificates card + an academic-record stat card |
+| Toolkit | A terminal window that prints his skills as aligned output, with two cards floating over the corners |
+| Academic record | Four `ID: EDU_####` cards — the same treatment the reference uses for testimonials, holding his real school history |
+| Work | Pet Care case study: a fanned three-phone panel, numbered 01/02/03 flow breakdown, then the filterable screen gallery with a lightbox |
+| About | Feathered portrait, three paragraphs, a quick-facts table, and a "works with" row |
+| Contact | Giant closing headline, an email field that hands off to the visitor's mail client, and the three channels |
 
-**Motion**
-- Branded preloader with a real progress bar.
-- Hero: masked word reveal, typewriter role cycle, pointer-driven portrait
-  tilt, orbiting dashed ring, floating credential chips.
-- Scroll-linked: top progress bar, parallaxing grid, a timeline spine that
-  draws itself, skill bars that fill on view, counters that count up on view.
-- A three-layer custom cursor (dot, lagging ring, ambient glow) on fine
-  pointers only.
-- Layout-animated nav pill and filter pill (Framer Motion `layoutId`).
-- Gallery re-flows with `AnimatePresence` + `layout` when filters change.
+---
 
-**Interaction**
-- Keyboard-navigable lightbox for both screenshots and certificates
-  (`←` `→` to step, `Esc` to close, click-outside to dismiss, body scroll locked).
-- Full-screen mobile drawer with staggered links.
+## Notes on the build
 
-**Craft**
-- Portraits are feathered with a radial `mask-image` so they melt into the
-  section instead of sitting in a hard rectangular crop, and are zoomed onto
-  the subject (both sources are wide environmental shots).
-- Honest `prefers-reduced-motion` support — every animation collapses to a
-  short fade, the typewriter shows static text, and the blobs stop drifting.
-- Real focus rings, `aria-current` on the active nav item, labelled
-  progressbars, `role="dialog"` on the lightbox, alt text everywhere.
-- A print stylesheet that strips the chrome.
+- **Portraits** are feathered with a radial `mask-image` so they melt into the
+  black instead of sitting in a hard rectangular crop, and are zoomed onto the
+  subject — both source photos are wide environmental shots.
+- **No fabricated content.** The reference has a testimonials section; he has no
+  testimonials, so that slot holds his education records instead of invented
+  quotes. The "Integrates with everything" logo wall became a plain wordmark row
+  of tools he actually uses.
+- **The contact form has no backend.** It composes a `mailto:` with the
+  visitor's address quoted in the body, so nothing is silently dropped.
+- **Reduced motion** is honoured throughout — every animation collapses to a
+  short fade, the typewriter shows static text, and the floating cards hold still.
+- Real focus rings, `aria-current` on the active nav item, labelled progressbars,
+  `role="dialog"` on the lightbox, alt text everywhere, and a print stylesheet.
 
 ---
 
@@ -92,9 +94,8 @@ The site is a static bundle. `vite.config.ts` sets `base: './'`, so `dist/`
 works whether it is served from a repo root or a subpath.
 
 **Option A — GitHub Actions (recommended).** Copy
-`.github/workflows/deploy.yml` from this folder into the
-`jeianecollado.github.io` repo, push to `main`, then set
-*Settings → Pages → Source* to **GitHub Actions**.
+`.github/workflows/deploy.yml` into the `jeianecollado.github.io` repo root,
+push to `main`, then set *Settings → Pages → Source* to **GitHub Actions**.
 
 **Option B — manual.** Run `npm run build` and commit the contents of `dist/`
 to the root of the `jeianecollado.github.io` repo.
@@ -112,10 +113,12 @@ src/
     useTypewriter.ts      types and deletes a rotating list of roles
     useScrollSpy.ts       which section is currently in view
   components/
-    Preloader  Backdrop  Cursor  Nav  Hero  Marquee
-    About  Counter  Skills  Education  Certificates
-    Work  Lightbox  Contact  Footer  ToTop
-    Reveal                scroll-reveal wrapper used across sections
-    Icon                  inline SVG icon set
+    Nav  Hero  CodeEditor       nav + hero + editor mock
+    Capabilities  Counter       bento cards, certificate stack, stat card
+    Skills                      terminal skill readout
+    Records                     education as ID-tagged cards
+    Work  Lightbox              case study, gallery, image viewer
+    About  Contact  Footer
+    Preloader  ToTop  Reveal  Icon
 public/img/               portraits, certificates, app screenshots
 ```
