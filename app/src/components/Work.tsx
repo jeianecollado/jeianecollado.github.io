@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Category, Collection, WorkItem } from '../data/portfolio'
 import { categories, collections, featured, totals } from '../data/portfolio'
@@ -202,6 +202,19 @@ export function Work({ onOpen }: WorkProps) {
   const reduced = useReducedMotion()
   const [filter, setFilter] = useState<Filter>('all')
 
+  /*
+   * Hovering a category tab shows its work. A short delay means sweeping the
+   * mouse across the row doesn't flash through every category on the way.
+   * Only for real mouse pointers: on touch screens a tap still switches.
+   */
+  const hoverTimer = useRef<number>()
+  const hoverTo = (id: Filter) => {
+    window.clearTimeout(hoverTimer.current)
+    hoverTimer.current = window.setTimeout(() => setFilter(id), 150)
+  }
+  const cancelHover = () => window.clearTimeout(hoverTimer.current)
+  useEffect(() => cancelHover, [])
+
   const counts = useMemo(() => {
     const map = new Map<Filter, number>([['all', collections.length]])
     for (const c of collections) map.set(c.category, (map.get(c.category) ?? 0) + 1)
@@ -327,7 +340,15 @@ export function Work({ onOpen }: WorkProps) {
                   role="tab"
                   aria-selected={filter === item.id}
                   className={`filter${filter === item.id ? ' is-active' : ''}`}
-                  onClick={() => setFilter(item.id)}
+                  onClick={() => {
+                    cancelHover()
+                    setFilter(item.id)
+                  }}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === 'mouse') hoverTo(item.id)
+                  }}
+                  onPointerLeave={cancelHover}
+                  onFocus={() => setFilter(item.id)}
                 >
                   {filter === item.id && (
                     <motion.span
