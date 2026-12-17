@@ -94,8 +94,17 @@ export function About({ onOpen }: AboutProps) {
             </Reveal>
           </div>
         </div>
+      </section>
+    </>
+  )
+}
 
-        <div className="shell traits">
+/** Big Five results, remote setup and the "works with" row, further down the page. */
+export function AboutMore({ onOpen }: AboutProps) {
+  return (
+    <>
+      <section className="section">
+        <div className="shell traits" style={{ marginTop: 0 }}>
           <Reveal>
             <article className="card traits__card">
               <span className="mono-label mono-label--blue">How I work</span>

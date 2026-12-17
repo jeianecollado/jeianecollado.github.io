@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { About } from './components/About'
+import { About, AboutMore } from './components/About'
 import { Capabilities } from './components/Capabilities'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -53,11 +53,12 @@ export default function App() {
 
       <main>
         <Hero />
+        <About onOpen={openLightbox} />
         <Capabilities />
         <Skills />
         <Records />
         <Work onOpen={openLightbox} />
-        <About onOpen={openLightbox} />
+        <AboutMore onOpen={openLightbox} />
         <Contact />
       </main>
 

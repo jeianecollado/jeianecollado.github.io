@@ -1705,10 +1705,9 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Zoom onto the subject: the source is a wide environmental shot. */
-  transform: scale(1.85);
-  transform-origin: 51% 91%;
-  filter: grayscale(0.15) contrast(1.05);
+  /* Studio graduation portrait: keep the face and shoulders in the frame. */
+  object-position: 50% 18%;
+  filter: contrast(1.03);
 }
 
 .about__body p {

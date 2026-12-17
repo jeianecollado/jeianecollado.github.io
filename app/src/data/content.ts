@@ -97,7 +97,7 @@ export const profile: Profile = {
     'Email Marketer',
     'Bookkeeper',
   ],
-  portrait: './img/jei.jpg',
+  portrait: './img/jeiane-graduation.jpg',
   hero: './img/profile.jpg',
   email: 'jeianezach@gmail.com',
   phone: '+63 951 880 6696',
@@ -107,11 +107,11 @@ export const profile: Profile = {
 }
 
 export const navItems: { id: string; label: string }[] = [
+  { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Toolkit' },
-  { id: 'work', label: 'Portfolio' },
   { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
 ]
 
