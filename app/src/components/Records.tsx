@@ -10,7 +10,7 @@ export function Records() {
           <div>
             <span className="mono-label mono-label--blue">Experience &amp; education</span>
             <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
-              Client work by day, <span className="dim-text">honors since 2010</span>
+              Work <span className="dim-text">&amp; education</span>
             </h2>
           </div>
           <span className="tag">{records.length} ENTRIES</span>
@@ -21,7 +21,7 @@ export function Records() {
             <Reveal
               key={record.id}
               delay={index * 0.07}
-              className={record.bullets ? 'record-wide' : undefined}
+              className="record-wide"
             >
               <article className="card record">
                 <div className="record__top">

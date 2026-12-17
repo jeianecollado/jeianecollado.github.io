@@ -33,12 +33,6 @@ export interface Capability {
   widgetValue?: string
 }
 
-export interface Certificate {
-  title: string
-  issuer: string
-  image: string
-  skills: string[]
-}
 
 export interface Record {
   id: string
@@ -173,36 +167,6 @@ export const capabilities: Capability[] = [
   },
 ]
 
-export const certificates: Certificate[] = [
-  {
-    title: 'HTML Certificate',
-    issuer: 'SoloLearn',
-    image: './img/html.jpg',
-    skills: ['Semantic markup', 'Forms', 'Accessibility basics'],
-  },
-  {
-    title: 'CSS Certificate',
-    issuer: 'SoloLearn',
-    image: './img/css.jpg',
-    skills: ['Flexbox & Grid', 'Responsive design', 'Transitions'],
-  },
-  {
-    title: 'JavaScript Certificate',
-    issuer: 'SoloLearn',
-    image: './img/js.jpg',
-    skills: ['DOM scripting', 'Functions & scope', 'Events'],
-  },
-]
-
-/** The stat card beside the certificates: taken from the Big Five report in the portfolio. */
-export const honorStat = {
-  label: 'WORK ETHIC',
-  value: 90,
-  suffix: '',
-  unit: 'percentile',
-  caption: 'Conscientiousness on the Big Five personality test: disciplined, organised, detail-first.',
-}
-
 /** Lines for the terminal mock in the skills section. */
 export const terminal = {
   title: 'zsh — jeiane@butuan',
@@ -251,33 +215,6 @@ export const records: Record[] = [
     period: '2022 — 2026',
     note: 'Bachelor of Science in Information Systems, Ampayon, Butuan City. Academic Achiever every year from 2022 to 2026.',
     tags: ['ACADEMIC ACHIEVER', 'BS IS'],
-  },
-  {
-    id: 'EDU_2020',
-    kind: 'edu',
-    stage: 'Senior High School',
-    school: 'Agusan National High School',
-    period: '2020 — 2022',
-    note: 'Graduated With High Honors. Two years that set the working habits everything since has been built on.',
-    tags: ['HIGH HONORS', 'SHS'],
-  },
-  {
-    id: 'EDU_2016',
-    kind: 'edu',
-    stage: 'Junior High School',
-    school: 'Agusan National High School',
-    period: '2016 — 2020',
-    note: 'Consistent Honor Student across all four year levels, with no gap years.',
-    tags: ['HONOR ROLL', 'JHS'],
-  },
-  {
-    id: 'EDU_2010',
-    kind: 'edu',
-    stage: 'Elementary',
-    school: 'Ampayon Central Elementary School',
-    period: '2010 — 2016',
-    note: 'Consistent With High Honors and First Honorable Mention. Where the record starts.',
-    tags: ['HIGH HONORS', 'FIRST HON.'],
   },
 ]
 

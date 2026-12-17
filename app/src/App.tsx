@@ -53,7 +53,7 @@ export default function App() {
 
       <main>
         <Hero />
-        <Capabilities onOpen={openLightbox} />
+        <Capabilities />
         <Skills />
         <Records />
         <Work onOpen={openLightbox} />

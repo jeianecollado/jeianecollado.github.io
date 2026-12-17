@@ -96,10 +96,10 @@ the git history, and the full design notes are in [`app/README.md`](app/README.m
 | Section | What it holds |
 |---|---|
 | Hero | Two-tone headline, live badge, two CTAs, and a code-editor mock of a GoHighLevel workflow |
-| Services | CRM & automation, design & video, social & email cards; certificates; Big Five work-ethic stat |
+| Services | CRM & automation, design & video, and social & email cards with animated widgets |
 | Toolkit | A terminal window that prints skill levels, with typing-speed and internet float cards |
 | Portfolio | Piedmont featured case study, then 22 client/project collections filterable by discipline: images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox |
-| Experience | Work-experience card with CV bullets, then four `ID: EDU_####` cards |
+| Experience | Work-experience card with CV bullets, and the Caraga State University card |
 | About | Portrait, bio, quick facts, CV view/download, Big Five results, remote setup, "works with" row |
 | Contact | Closing headline and an email field that hands off to the visitor's mail client |
 
