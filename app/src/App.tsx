@@ -57,7 +57,7 @@ export default function App() {
         <Skills />
         <Records />
         <Work onOpen={openLightbox} />
-        <About />
+        <About onOpen={openLightbox} />
         <Contact />
       </main>
 

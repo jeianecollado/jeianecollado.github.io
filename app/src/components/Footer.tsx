@@ -17,7 +17,7 @@ export function Footer() {
               </em>
             </div>
             <p className="footer__tagline">
-              Information Systems student, front-end builder. Butuan City, Philippines.
+              Digital operations &amp; marketing specialist. Butuan City, Philippines.
             </p>
           </div>
 

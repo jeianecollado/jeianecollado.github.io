@@ -4,25 +4,29 @@ import { Reveal } from './Reveal'
 
 export function Records() {
   return (
-    <section id="education" className="section section--raise">
+    <section id="experience" className="section section--raise">
       <div className="shell">
         <Reveal className="records__head">
           <div>
-            <span className="mono-label mono-label--blue">Academic record</span>
+            <span className="mono-label mono-label--blue">Experience &amp; education</span>
             <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
-              Twelve years, <span className="dim-text">no gaps</span>
+              Client work by day, <span className="dim-text">honors since 2010</span>
             </h2>
           </div>
-          <span className="tag">4 ENTRIES</span>
+          <span className="tag">{records.length} ENTRIES</span>
         </Reveal>
 
         <div className="records">
           {records.map((record, index) => (
-            <Reveal key={record.id} delay={index * 0.07}>
+            <Reveal
+              key={record.id}
+              delay={index * 0.07}
+              className={record.bullets ? 'record-wide' : undefined}
+            >
               <article className="card record">
                 <div className="record__top">
                   <span className="record__badge">
-                    <Icon name="cap" size={17} />
+                    <Icon name={record.kind === 'work' ? 'briefcase' : 'cap'} size={17} />
                   </span>
                   <span className="record__id">
                     ID: <b>{record.id}</b>
@@ -33,6 +37,14 @@ export function Records() {
                 <h3>{record.school}</h3>
                 <p className="record__stage">{record.stage}</p>
                 <p>{record.note}</p>
+
+                {record.bullets && (
+                  <ul className="record__list">
+                    {record.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="record__tags">
                   {record.tags.map((tag) => (

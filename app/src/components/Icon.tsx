@@ -155,10 +155,56 @@ const paths: Record<string, JSX.Element> = {
       <path d="m8.4 14.2-1.2 6.3 4.8-2.4 4.8 2.4-1.2-6.3" />
     </>
   ),
+  play: <path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2Z" />,
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2.2" />
+      <path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7" />
+      <path d="M3 12.5h18" />
+    </>
+  ),
+  workflow: (
+    <>
+      <rect x="3" y="3.5" width="7" height="5" rx="1.4" />
+      <rect x="14" y="15.5" width="7" height="5" rx="1.4" />
+      <rect x="14" y="3.5" width="7" height="5" rx="1.4" />
+      <path d="M10 6h4M17.5 8.5v7M6.5 8.5v6.5a1.5 1.5 0 0 0 1.5 1.5h6" />
+    </>
+  ),
+  megaphone: (
+    <>
+      <path d="M4 10v4a1 1 0 0 0 1 1h2l8 4.5V4.5L7 9H5a1 1 0 0 0-1 1Z" />
+      <path d="M7 15v4.5M18.5 9.5a3.5 3.5 0 0 1 0 5" />
+    </>
+  ),
+  pen: (
+    <>
+      <path d="M15.5 4.5 19.5 8.5 9 19H5v-4Z" />
+      <path d="m13 7 4 4" />
+    </>
+  ),
+  film: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2.2" />
+      <path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21" />
+    </>
+  ),
+  table: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2.2" />
+      <path d="M3 9.5h18M3 14.8h18M9.5 9.5V20" />
+    </>
+  ),
+  external: (
+    <>
+      <path d="M14 4h6v6M20 4l-9 9" />
+      <path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" />
+    </>
+  ),
 }
 
 /** Icons drawn as filled shapes rather than strokes. */
-const solid = new Set(['facebook', 'spark'])
+const solid = new Set(['facebook', 'spark', 'play'])
 
 export function Icon({ name, size = 18, className }: IconProps) {
   const path = paths[name]

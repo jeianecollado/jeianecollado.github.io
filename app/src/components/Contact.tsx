@@ -29,8 +29,8 @@ export function Contact() {
             <span className="dim-text"> ?</span>
           </h2>
           <p>
-            Internships, freelance front-end work, or a project you want a second pair of hands
-            on — my inbox is open.
+            A CRM that needs untangling, a content calendar that needs filling, or a role for a
+            remote marketing and operations specialist: my inbox is open.
           </p>
         </Reveal>
 

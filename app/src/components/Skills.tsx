@@ -17,8 +17,8 @@ export function Skills() {
             The tools I <span className="dim-text">reach for</span>
           </h2>
           <p>
-            Honest levels, not marketing numbers — where I am confident today, and where I am
-            still putting in the hours.
+            The platforms I work in every week, and how far along I am with each. Every one of
+            them has work behind it in the portfolio below.
           </p>
         </Reveal>
 
@@ -32,8 +32,8 @@ export function Skills() {
               <Icon name="check" size={17} />
             </span>
             <span>
-              <strong>Consistent honors</strong>
-              <span>2010 — 2022</span>
+              <strong>287 Mbps fibre</strong>
+              <span>Remote-ready setup</span>
             </span>
           </motion.div>
 
@@ -46,8 +46,8 @@ export function Skills() {
               <Icon name="badge" size={17} />
             </span>
             <span>
-              <strong>3 certificates</strong>
-              <span>HTML · CSS · JS</span>
+              <strong>60 WPM</strong>
+              <span>100% typing accuracy</span>
             </span>
           </motion.div>
 

@@ -14,7 +14,7 @@ function Widget({ cap }: { cap: Capability }) {
   if (cap.widget === 'regions') {
     return (
       <div className="bento__regions">
-        {['UI', 'UX', 'DEV'].map((region) => (
+        {(cap.regions ?? []).map((region) => (
           <span className="bento__region" key={region}>
             {region}
           </span>
@@ -88,16 +88,16 @@ export function Capabilities({ onOpen }: CapabilitiesProps) {
   }))
 
   return (
-    <section id="about" className="section section--raise">
+    <section id="services" className="section section--raise">
       <div className="shell">
         <Reveal className="section-head section-head--center">
           <span className="mono-label">What I do</span>
           <h2>
-            Three things I keep <span className="dim-text">getting better at</span>
+            One person, <span className="dim-text">the whole back office</span>
           </h2>
           <p>
-            Not a service list — the actual ground I have covered so far, and where the next
-            hours are going.
+            The CRM, the automations, the content and the campaigns: the work that keeps a
+            small business visible and its leads followed up, handled end to end.
           </p>
         </Reveal>
 
@@ -123,10 +123,10 @@ export function Capabilities({ onOpen }: CapabilitiesProps) {
             <article className="card duo__wide">
               <div>
                 <span className="mono-label mono-label--blue">Certified</span>
-                <h3>Front-end fundamentals, verified</h3>
+                <h3>Web fundamentals, verified</h3>
                 <p>
-                  Three SoloLearn certifications covering the markup, styling and scripting I
-                  build everything else on top of.
+                  Three SoloLearn certifications in HTML, CSS and JavaScript: the base under
+                  every landing page, funnel and email template I build.
                 </p>
                 <div className="duo__actions">
                   <button

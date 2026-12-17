@@ -6,6 +6,12 @@ export interface LightboxItem {
   src: string
   title: string
   caption: string
+  /** Defaults to an image. Videos play inline with native controls. */
+  type?: 'image' | 'video'
+  poster?: string
+  /** Natural size. Very tall designs (long emails) scroll instead of shrinking to a sliver. */
+  w?: number
+  h?: number
 }
 
 export interface LightboxState {
@@ -22,7 +28,7 @@ interface LightboxProps {
 const ease = [0.22, 1, 0.36, 1] as const
 
 /**
- * A focus-trapping-lite image viewer: Escape closes, arrows step, the backdrop
+ * A focus-trapping-lite media viewer: Escape closes, arrows step, the backdrop
  * is click-to-dismiss, and body scroll is locked while it is open.
  */
 export function Lightbox({ state, onClose, onStep }: LightboxProps) {
@@ -56,6 +62,8 @@ export function Lightbox({ state, onClose, onStep }: LightboxProps) {
   }, [open, onClose, step])
 
   const item = state ? state.items[state.index] : null
+  const tall =
+    !!item && item.type !== 'video' && !!item.w && !!item.h && item.h / item.w > 1.6
 
   return (
     <AnimatePresence>
@@ -80,15 +88,28 @@ export function Lightbox({ state, onClose, onStep }: LightboxProps) {
             transition={{ duration: 0.4, ease }}
           >
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={item.src}
-                src={item.src}
-                alt={item.title}
+                className={`lightbox__media${tall ? ' lightbox__media--tall' : ''}`}
                 initial={{ opacity: 0, x: 22 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -22 }}
                 transition={{ duration: 0.3, ease }}
-              />
+              >
+                {item.type === 'video' ? (
+                  <video
+                    src={item.src}
+                    poster={item.poster}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    aria-label={item.title}
+                  />
+                ) : (
+                  <img src={item.src} alt={item.title} />
+                )}
+              </motion.div>
             </AnimatePresence>
 
             <div className="lightbox__caption">

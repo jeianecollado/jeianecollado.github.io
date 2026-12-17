@@ -1,12 +1,14 @@
 /**
- * Single source of truth for every piece of copy on the site.
- * Editing this file is all that is needed to keep the portfolio current.
+ * Single source of truth for the copy on the site.
+ * Portfolio pieces (collections, captions, case studies) live in portfolio.ts;
+ * the media file list itself is generated into media.ts.
  */
 
 export interface Profile {
   name: string
   firstName: string
   lastName: string
+  title: string
   badge: string
   headline: [string, string]
   intro: string
@@ -16,6 +18,8 @@ export interface Profile {
   email: string
   phone: string
   location: string
+  cv: string
+  cvImage: string
 }
 
 export interface Capability {
@@ -24,6 +28,7 @@ export interface Capability {
   icon: string
   /** Which mini visual renders in the card footer. */
   widget: 'regions' | 'meter' | 'bars' | 'stack'
+  regions?: string[]
   widgetLabel?: string
   widgetValue?: string
 }
@@ -37,10 +42,12 @@ export interface Certificate {
 
 export interface Record {
   id: string
+  kind: 'work' | 'edu'
   stage: string
   school: string
   period: string
   note: string
+  bullets?: string[]
   tags: [string, string]
 }
 
@@ -51,13 +58,6 @@ export interface Shot {
   title: string
   caption: string
   tag: ProjectTag
-}
-
-export interface Step {
-  index: string
-  title: string
-  body: string
-  pill?: string
 }
 
 export interface ContactChannel {
@@ -73,83 +73,102 @@ export interface SocialLink {
   icon: string
 }
 
+const BIRTHDAY = new Date(2003, 11, 15)
+
+/** Age today, so the site never goes stale on a birthday. */
+function ageOn(today: Date) {
+  let age = today.getFullYear() - BIRTHDAY.getFullYear()
+  const hadBirthday =
+    today.getMonth() > BIRTHDAY.getMonth() ||
+    (today.getMonth() === BIRTHDAY.getMonth() && today.getDate() >= BIRTHDAY.getDate())
+  if (!hadBirthday) age -= 1
+  return age
+}
+
 export const profile: Profile = {
   name: 'Jeiane Collado',
   firstName: 'Jeiane',
   lastName: 'Collado',
-  badge: 'Open to internships & freelance',
-  headline: ['Building software', 'with intent.'],
+  title: 'Digital Operations & Marketing Specialist',
+  badge: 'Open to remote roles & freelance clients',
+  headline: ['Systems that run.', 'Content that sells.'],
   intro:
-    'Information Systems student at Caraga State University. I design and build clean, human-centred interfaces — and I study the systems and the numbers that make them worth building.',
+    'Digital Operations & Marketing Specialist. I run GoHighLevel CRMs, build the automations behind them, and make the graphics, videos, emails and social content that fill the pipeline.',
   roles: [
-    'Information Systems Student',
-    'Financial Enthusiast',
-    'Front-End Developer',
-    'Lifelong Learner',
+    'GoHighLevel Specialist',
+    'Workflow Automation',
+    'Social Media Manager',
+    'Graphic Designer',
+    'Video Editor',
+    'Email Marketer',
+    'Bookkeeper',
   ],
   portrait: './img/jei.jpg',
   hero: './img/profile.jpg',
   email: 'jeianezach@gmail.com',
   phone: '+63 951 880 6696',
-  location: 'P-3C Ampayon, Butuan City, 8600',
+  location: 'P-3C Liboon Subd., Brgy. Ampayon, Butuan City',
+  cv: './files/Jeiane-Collado-CV.png',
+  cvImage: './work/resume/jeiane-collado-cv.webp',
 }
 
 export const navItems: { id: string; label: string }[] = [
+  { id: 'services', label: 'Services' },
+  { id: 'skills', label: 'Toolkit' },
+  { id: 'work', label: 'Portfolio' },
+  { id: 'experience', label: 'Experience' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'work', label: 'Work' },
   { id: 'contact', label: 'Contact' },
 ]
 
 /** The file tree and source shown in the hero's editor mock. */
 export const editor = {
-  path: 'jeiane-collado/profile.ts',
+  path: 'ghl/workflows/lead-nurture.ts',
   tree: [
-    { kind: 'folder', name: 'src', depth: 0 },
-    { kind: 'folder', name: 'data', depth: 1 },
-    { kind: 'file', name: 'profile.ts', depth: 2, active: true },
-    { kind: 'file', name: 'skills.ts', depth: 2 },
-    { kind: 'folder', name: 'lib', depth: 1 },
-    { kind: 'file', name: 'education.ts', depth: 2 },
+    { kind: 'folder', name: 'workflows', depth: 0 },
+    { kind: 'file', name: 'lead-nurture.ts', depth: 1, active: true },
+    { kind: 'file', name: 'voice-ai-intake.ts', depth: 1 },
+    { kind: 'file', name: 'ghl-to-prospyr.ts', depth: 1 },
+    { kind: 'folder', name: 'content', depth: 0 },
+    { kind: 'file', name: '30-day-plan.xlsx', depth: 1 },
   ] as { kind: 'folder' | 'file'; name: string; depth: number; active?: boolean }[],
   code: [
-    "// Caraga State University — BS Information Systems",
-    "import { Discipline } from '@jeiane/values';",
-    "import { Curiosity } from '@jeiane/values';",
+    '// GoHighLevel — new lead, nurtured to a booked call',
+    "import { workflow, sms, email, wait } from '@ghl/automations';",
     '',
-    'export default function build() {',
-    "  const focus = ['interfaces', 'systems', 'finance'];",
-    '',
-    '  return Discipline.apply({',
-    "    honors: 'consistent',",
-    "    shipping: 'considered, not rushed',",
-    '    learning: Curiosity.daily(),',
-    '  });',
-    '}',
+    'export default workflow({',
+    "  trigger: 'form_submitted',",
+    '  steps: [',
+    "    sms('Thanks {{contact.first_name}}, got your request!'),",
+    "    wait('1 day'),",
+    "    email('booking-reminder'),",
+    "    branch({ booked: 'pipeline:won', else: 'follow-up' }),",
+    '  ],',
+    '});',
   ],
 }
 
 export const capabilities: Capability[] = [
   {
-    title: 'Interface Design',
-    body: 'Layout, type and motion arranged so the next step is always the obvious one.',
-    icon: 'eye',
+    title: 'CRM & Automation',
+    body: 'GoHighLevel pipelines, forms, calendars and workflows, plus n8n and Voice AI builds that keep leads moving without anyone chasing them.',
+    icon: 'workflow',
     widget: 'regions',
-    widgetLabel: 'Considered',
+    regions: ['GHL', 'N8N', 'AI'],
+    widgetLabel: 'Automated',
   },
   {
-    title: 'Front-End Build',
-    body: 'Semantic HTML, responsive CSS and JavaScript that stays readable six months later.',
-    icon: 'code',
+    title: 'Design & Video',
+    body: 'Scroll-stopping social graphics, flyers, carousels, thumbnails, reels and short-form edits, built to each brand’s kit.',
+    icon: 'pen',
     widget: 'meter',
-    widgetLabel: 'CORE STACK',
-    widgetValue: 'HTML · CSS · JS',
+    widgetLabel: 'CREATIVE STACK',
+    widgetValue: 'Canva · CapCut · Premiere',
   },
   {
-    title: 'Information Systems',
-    body: 'How data, process and people actually fit together inside a working business.',
-    icon: 'layers',
+    title: 'Social & Email Marketing',
+    body: 'Content calendars, scheduled posts and stories, and email campaigns from one-off newsletters to reactivation sequences.',
+    icon: 'megaphone',
     widget: 'bars',
   },
 ]
@@ -175,45 +194,67 @@ export const certificates: Certificate[] = [
   },
 ]
 
+/** The stat card beside the certificates: taken from the Big Five report in the portfolio. */
 export const honorStat = {
-  label: 'ACADEMIC RECORD',
-  value: 12,
-  suffix: '+',
-  unit: 'years',
-  caption: 'Consistent honors, elementary through senior high',
+  label: 'WORK ETHIC',
+  value: 90,
+  suffix: '',
+  unit: 'percentile',
+  caption: 'Conscientiousness on the Big Five personality test: disciplined, organised, detail-first.',
 }
 
 /** Lines for the terminal mock in the skills section. */
 export const terminal = {
-  title: 'zsh — jeiane@caraga',
+  title: 'zsh — jeiane@butuan',
   lines: [
     { kind: 'prompt', text: 'whoami' },
-    { kind: 'out', text: 'jeiane collado — information systems student' },
-    { kind: 'prompt', text: 'cat skills.txt --with-levels' },
+    { kind: 'out', text: 'jeiane collado — digital operations & marketing specialist' },
+    { kind: 'prompt', text: 'cat toolkit.txt --with-levels' },
   ] as { kind: 'prompt' | 'out' | 'ok' | 'warn'; text: string }[],
-  done: '3 certificates verified · 11 screens shipped',
+  done: '100+ pieces in the portfolio below · 60 WPM at 100% accuracy',
 }
 
 export const skills: { name: string; level: number; blurb: string }[] = [
-  { name: 'HTML', level: 100, blurb: 'Semantic, accessible structure by default.' },
-  { name: 'CSS', level: 90, blurb: 'Layout, motion and responsive systems.' },
-  { name: 'WordPress / CMS', level: 90, blurb: 'Themes, content models, client hand-off.' },
-  { name: 'PHP', level: 80, blurb: 'Server-side logic and form handling.' },
-  { name: 'JavaScript', level: 75, blurb: 'Interaction, state and the DOM.' },
-  { name: 'Photoshop', level: 55, blurb: 'Asset prep, retouching and mockups.' },
+  { name: 'GoHighLevel', level: 92, blurb: 'CRM, pipelines, forms, calendars, workflows and email builder.' },
+  { name: 'Canva / Design', level: 92, blurb: 'Social graphics, flyers, carousels and brand kits.' },
+  { name: 'Social Media', level: 88, blurb: 'Calendars, scheduling, stories and community.' },
+  { name: 'Email Marketing', level: 86, blurb: 'Newsletters, events, nurture and reactivation.' },
+  { name: 'Automation', level: 84, blurb: 'GHL workflows, n8n, webhooks and Voice AI.' },
+  { name: 'Video Editing', level: 82, blurb: 'CapCut and Premiere Pro short-form edits and ads.' },
+  { name: 'Bookkeeping', level: 80, blurb: 'Organised records and accurate transaction logs.' },
+  { name: 'Web Building', level: 80, blurb: 'Landing pages, funnels, WordPress, HTML and CSS.' },
 ]
 
 export const records: Record[] = [
   {
+    id: 'EXP_2024',
+    kind: 'work',
+    stage: 'GHL · Design · Social · Email · Automation',
+    school: 'Digital Operations & Marketing Specialist',
+    period: '2024 — 2026',
+    note: 'GoHighLevel Specialist, Bookkeeper, Graphic Designer, Social Media Manager, Email Marketer, Website Builder and Workflow Automation for remote clients.',
+    bullets: [
+      'Managed GoHighLevel CRMs: contacts, pipelines, forms, calendars and customer processes.',
+      'Built automated workflows for lead nurturing, appointment reminders and SMS / email follow-ups.',
+      'Ran social accounts end to end: content calendars, posts, stories and campaign support.',
+      'Wrote and built email campaigns, sequences, promotions and automated follow-ups.',
+      'Designed websites, landing pages and sales funnels for branding and lead generation.',
+      'Created marketing graphics and branded content, and kept financial records organised.',
+    ],
+    tags: ['REMOTE', 'MULTI-CLIENT'],
+  },
+  {
     id: 'EDU_2022',
+    kind: 'edu',
     stage: 'College',
     school: 'Caraga State University',
-    period: '2022 — Present',
-    note: 'Bachelor of Science in Information Systems. Currently enrolled, building the technical and business half of the degree in parallel.',
-    tags: ['CURRENT', 'BS IS'],
+    period: '2022 — 2026',
+    note: 'Bachelor of Science in Information Systems, Ampayon, Butuan City. Academic Achiever every year from 2022 to 2026.',
+    tags: ['ACADEMIC ACHIEVER', 'BS IS'],
   },
   {
     id: 'EDU_2020',
+    kind: 'edu',
     stage: 'Senior High School',
     school: 'Agusan National High School',
     period: '2020 — 2022',
@@ -222,6 +263,7 @@ export const records: Record[] = [
   },
   {
     id: 'EDU_2016',
+    kind: 'edu',
     stage: 'Junior High School',
     school: 'Agusan National High School',
     period: '2016 — 2020',
@@ -230,6 +272,7 @@ export const records: Record[] = [
   },
   {
     id: 'EDU_2010',
+    kind: 'edu',
     stage: 'Elementary',
     school: 'Ampayon Central Elementary School',
     period: '2010 — 2016',
@@ -238,122 +281,58 @@ export const records: Record[] = [
   },
 ]
 
-export const project = {
-  name: 'Pet Care',
-  eyebrow: 'CASE_STUDY_01',
-  role: 'UI design & front-end build',
-  summary:
-    'A mobile booking app for a local pet-care service — grooming, dog walking and vacation treatment. I designed the full flow and built the screens out: account onboarding, service browsing, pet profiles and appointment scheduling.',
-  stack: ['Mobile UI', 'Prototyping', 'Forms & validation', 'Design system'],
-  steps: [
-    {
-      index: '01',
-      title: 'Onboarding',
-      body: 'Three screens, two fields each. Log in, create an account, recover one — with a single forgiving path back in.',
-      pill: '3 screens',
-    },
-    {
-      index: '02',
-      title: 'Services & profiles',
-      body: 'Grooming, vacation treatment and dog walking as scannable cards, then a pet profile that leads with personality.',
-      pill: '5 screens',
-    },
-    {
-      index: '03',
-      title: 'Booking',
-      body: 'Progressive disclosure keeps the form short, and native pickers replace fragile custom inputs.',
-      pill: '3 screens',
-    },
-  ] as Step[],
-  shots: [
-    {
-      src: './img/P1.png',
-      title: 'Log in',
-      caption: 'A calm entry point with generous tap targets.',
-      tag: 'Onboarding',
-    },
-    {
-      src: './img/P2.png',
-      title: 'Create account',
-      caption: 'Two fields, one decision — nothing else.',
-      tag: 'Onboarding',
-    },
-    {
-      src: './img/P3.png',
-      title: 'Recover account',
-      caption: 'A single, forgiving path back in.',
-      tag: 'Onboarding',
-    },
-    {
-      src: './img/P4.png',
-      title: 'Our services',
-      caption: 'Where pets feel loved, even when you are away.',
-      tag: 'Services',
-    },
-    {
-      src: './img/P5.png',
-      title: 'Service cards',
-      caption: 'Colour marks the highlighted offer.',
-      tag: 'Services',
-    },
-    {
-      src: './img/P6.png',
-      title: 'Browsing services',
-      caption: 'Grooming, vacation treatment and dog walking.',
-      tag: 'Services',
-    },
-    {
-      src: './img/P7.png',
-      title: 'Pet profile',
-      caption: 'Age, breed and location at a glance.',
-      tag: 'Profile',
-    },
-    {
-      src: './img/P8.png',
-      title: 'About the pet',
-      caption: 'Personality first, owner details second.',
-      tag: 'Profile',
-    },
-    {
-      src: './img/P10.png',
-      title: 'Schedule an appointment',
-      caption: 'Progressive disclosure keeps the form short.',
-      tag: 'Booking',
-    },
-    {
-      src: './img/P11.png',
-      title: 'Time picker',
-      caption: 'Native pickers instead of fragile custom input.',
-      tag: 'Booking',
-    },
-    {
-      src: './img/P12.png',
-      title: 'Appointment type',
-      caption: 'One clear choice before confirming.',
-      tag: 'Booking',
-    },
-  ] as Shot[],
-}
-
-export const projectTags: ProjectTag[] = ['Onboarding', 'Services', 'Profile', 'Booking']
+/** The Pet Care mobile app, kept as the UI-design entry in the portfolio. */
+export const petCareShots: Shot[] = [
+  { src: './img/P1.png', title: 'Log in', caption: 'A calm entry point with generous tap targets.', tag: 'Onboarding' },
+  { src: './img/P2.png', title: 'Create account', caption: 'Two fields, one decision — nothing else.', tag: 'Onboarding' },
+  { src: './img/P3.png', title: 'Recover account', caption: 'A single, forgiving path back in.', tag: 'Onboarding' },
+  { src: './img/P4.png', title: 'Our services', caption: 'Where pets feel loved, even when you are away.', tag: 'Services' },
+  { src: './img/P5.png', title: 'Service cards', caption: 'Colour marks the highlighted offer.', tag: 'Services' },
+  { src: './img/P6.png', title: 'Browsing services', caption: 'Grooming, vacation treatment and dog walking.', tag: 'Services' },
+  { src: './img/P7.png', title: 'Pet profile', caption: 'Age, breed and location at a glance.', tag: 'Profile' },
+  { src: './img/P8.png', title: 'About the pet', caption: 'Personality first, owner details second.', tag: 'Profile' },
+  { src: './img/P10.png', title: 'Schedule an appointment', caption: 'Progressive disclosure keeps the form short.', tag: 'Booking' },
+  { src: './img/P11.png', title: 'Time picker', caption: 'Native pickers instead of fragile custom input.', tag: 'Booking' },
+  { src: './img/P12.png', title: 'Appointment type', caption: 'One clear choice before confirming.', tag: 'Booking' },
+]
 
 /** Marks for the "works with" row. Rendered as wordmarks, not logo files. */
 export const tech: string[] = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'PHP',
-  'WordPress',
+  'GoHighLevel',
+  'n8n',
+  'Funnelytics',
+  'Canva',
+  'CapCut',
+  'Premiere Pro',
   'Photoshop',
-  'React',
-  'Git',
+  'Google Workspace',
+  'ChatGPT',
+  'Meta Ads Library',
+  'WordPress',
+  'HTML / CSS',
 ]
 
 export const quickFacts: { label: string; value: string }[] = [
   { label: 'Birthday', value: '15 December 2003' },
-  { label: 'Age', value: '21' },
+  { label: 'Age', value: String(ageOn(new Date())) },
   { label: 'Degree', value: 'BS Information Systems' },
-  { label: 'Based in', value: 'Butuan City, 8600' },
+  { label: 'Based in', value: 'Butuan City, PH' },
+]
+
+/** Big Five personality report, from the portfolio. Percentiles. */
+export const personality: { trait: string; value: number; note: string }[] = [
+  { trait: 'Conscientiousness', value: 90, note: 'Disciplined, organised, strong sense of duty' },
+  { trait: 'Extraversion', value: 65, note: 'Friendly, assertive, likes working with others' },
+  { trait: 'Agreeableness', value: 46, note: 'Balanced between co-operation and candour' },
+  { trait: 'Openness', value: 30, note: 'Practical, down-to-earth problem-solving' },
+  { trait: 'Natural reactions', value: 10, note: 'Low: calm, relaxed and resilient under stress' },
+]
+
+/** Remote work setup, from the "Computer Details" folder. */
+export const setup: { label: string; value: string; detail: string }[] = [
+  { label: 'Internet', value: '287 / 297 Mbps', detail: 'Down / up on fibre, 10 ms ping (Speedtest, Jan 2026)' },
+  { label: 'Typing', value: '60 WPM', detail: '100% accuracy on a timed typing test' },
+  { label: 'Workstation', value: 'Ryzen 5 · 16 GB', detail: 'AMD Ryzen 5 3400G, 16 GB RAM, Windows 11 Pro' },
 ]
 
 export const contactChannels: ContactChannel[] = [
@@ -364,7 +343,7 @@ export const contactChannels: ContactChannel[] = [
     icon: 'mail',
   },
   { label: 'Phone', value: '+63 951 880 6696', href: 'tel:+639518806696', icon: 'phone' },
-  { label: 'Location', value: 'P-3C Ampayon, Butuan City', icon: 'pin' },
+  { label: 'Location', value: 'Ampayon, Butuan City, PH', icon: 'pin' },
 ]
 
 export const socials: SocialLink[] = [
