@@ -37,6 +37,24 @@ export function About({ onOpen }: AboutProps) {
     <>
       <section id="about" className="section">
         <div className="shell about-intro">
+          <div className="about-intro__media">
+            <Reveal>
+              <figure className="about__photo">
+                <img
+                  src={profile.graduation}
+                  alt={`${profile.name} in graduation toga`}
+                  loading="lazy"
+                  width={1366}
+                  height={2048}
+                />
+                <figcaption>
+                  <Icon name="cap" size={15} />
+                  BS Information Systems &middot; Caraga State University
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
+
           <div>
             <Reveal>
               <span className="mono-label">About me</span>
@@ -62,9 +80,7 @@ export function About({ onOpen }: AboutProps) {
                 </a>
               </div>
             </Reveal>
-          </div>
 
-          <div>
             <div className="about__body">
               <Reveal delay={0.05}>
                 <p>

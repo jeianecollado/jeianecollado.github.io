@@ -100,8 +100,8 @@ accents (headings, buttons, progress bars, icon circles). Colours and fonts
 
 | Section | What it holds |
 |---|---|
-| Hero | "Hello! I'm Jeiane Collado", role, intro, CTAs, social icons and availability badge beside the graduation portrait in a glowing gradient ring, then a code-editor mock of a GoHighLevel workflow |
-| About | "About me" heading, CV view/download, bio and three stat tiles |
+| Hero | "Hello! I'm Jeiane Collado", role, intro, CTAs, social icons and availability badge beside a portrait (`app/public/img/jeiane-barong.jpg`) in a glowing gradient ring, then a code-editor mock of a GoHighLevel workflow |
+| About | Graduation photo (`jeiane-graduation.jpg`) in a gradient frame, beside the "About me" heading, CV view/download, bio and three stat tiles |
 | Services | CRM & automation, design & video, and social & email cards with animated widgets |
 | Toolkit | "Technical skills & expertise": two-column skill cards with icons, gradient bars and percentages |
 | Experience | Work-experience card with CV bullets, and the Caraga State University card |

@@ -14,6 +14,8 @@ export interface Profile {
   intro: string
   roles: string[]
   portrait: string
+  /** Graduation portrait shown beside the About intro. */
+  graduation: string
   hero: string
   email: string
   phone: string
@@ -85,7 +87,8 @@ export const profile: Profile = {
     'Email Marketer',
     'Bookkeeper',
   ],
-  portrait: './img/jeiane-graduation.jpg',
+  portrait: './img/jeiane-barong.jpg',
+  graduation: './img/jeiane-graduation.jpg',
   hero: './img/profile.jpg',
   email: 'jeianezach@gmail.com',
   phone: '+63 951 880 6696',
