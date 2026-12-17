@@ -105,7 +105,7 @@ accents (headings, buttons, progress bars, icon circles). Colours and fonts
 | Services | CRM & automation, design & video, and social & email cards with animated widgets |
 | Toolkit | "Technical skills & expertise": two-column skill cards with icons, gradient bars and percentages |
 | Experience | Work-experience card with CV bullets, and the Caraga State University card |
-| Portfolio | Piedmont featured case study, then 22 client/project collections filterable by discipline (tabs switch on hover): images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox |
+| Portfolio | 22 client/project collections filterable by discipline (tabs switch on hover): images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox; then the Piedmont featured case study |
 | More about me | Big Five results, remote setup, "works with" row |
 | Contact | Closing headline and an email field that hands off to the visitor's mail client |
 

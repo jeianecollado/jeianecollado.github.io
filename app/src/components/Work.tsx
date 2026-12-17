@@ -241,6 +241,60 @@ export function Work({ onOpen }: WorkProps) {
           </p>
         </Reveal>
 
+        <Reveal>
+          <div className="filters" role="tablist" aria-label="Filter portfolio">
+            {categories
+              .filter((item) => counts.has(item.id))
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === item.id}
+                  className={`filter${filter === item.id ? ' is-active' : ''}`}
+                  onClick={() => {
+                    cancelHover()
+                    setFilter(item.id)
+                  }}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === 'mouse') hoverTo(item.id)
+                  }}
+                  onPointerLeave={cancelHover}
+                  onFocus={() => setFilter(item.id)}
+                >
+                  {filter === item.id && (
+                    <motion.span
+                      layoutId="filter-bg"
+                      className="filter__bg"
+                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                  <span className="filter__label">
+                    {item.label}
+                    <span className="filter__count">{counts.get(item.id)}</span>
+                  </span>
+                </button>
+              ))}
+          </div>
+        </Reveal>
+
+        <div className="colls">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {shown.map((collection) => (
+              <motion.div
+                key={collection.id}
+                layout={!reduced}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.45, ease }}
+              >
+                <CollectionBlock collection={collection} onOpen={onOpen} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
         <div className="case">
           <Reveal direction="right" className="case__panel">
             <span className="case__orbit case__orbit--a" aria-hidden="true" />
@@ -327,60 +381,6 @@ export function Work({ onOpen }: WorkProps) {
               </div>
             </Reveal>
           </div>
-        </div>
-
-        <Reveal>
-          <div className="filters" role="tablist" aria-label="Filter portfolio">
-            {categories
-              .filter((item) => counts.has(item.id))
-              .map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === item.id}
-                  className={`filter${filter === item.id ? ' is-active' : ''}`}
-                  onClick={() => {
-                    cancelHover()
-                    setFilter(item.id)
-                  }}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === 'mouse') hoverTo(item.id)
-                  }}
-                  onPointerLeave={cancelHover}
-                  onFocus={() => setFilter(item.id)}
-                >
-                  {filter === item.id && (
-                    <motion.span
-                      layoutId="filter-bg"
-                      className="filter__bg"
-                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                    />
-                  )}
-                  <span className="filter__label">
-                    {item.label}
-                    <span className="filter__count">{counts.get(item.id)}</span>
-                  </span>
-                </button>
-              ))}
-          </div>
-        </Reveal>
-
-        <div className="colls">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((collection) => (
-              <motion.div
-                key={collection.id}
-                layout={!reduced}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease }}
-              >
-                <CollectionBlock collection={collection} onOpen={onOpen} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
         </div>
       </div>
     </section>

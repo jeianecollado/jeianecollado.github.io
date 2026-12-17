@@ -3415,3 +3415,8 @@ h4,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Featured case now follows the collections */
+.colls + .case {
+  margin-top: clamp(64px, 9vw, 110px);
+}
