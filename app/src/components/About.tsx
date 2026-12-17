@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { personality, profile, quickFacts, setup, tech } from '../data/content'
+import { personality, profile, setup, tech } from '../data/content'
 import { personalityReport, setupShots } from '../data/portfolio'
 import type { LightboxItem } from './Lightbox'
 import { Icon } from './Icon'
@@ -25,22 +25,36 @@ export function About({ onOpen }: AboutProps) {
   return (
     <>
       <section id="about" className="section">
-        <div className="shell about">
-          <Reveal direction="right" className="about__media">
-            <div className="about__shot">
-              <img src={profile.portrait} alt={profile.name} loading="lazy" />
-            </div>
-          </Reveal>
-
+        <div className="shell about-intro">
           <div>
             <Reveal>
               <span className="mono-label">Who I am</span>
               <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
-                Pure grind, discipline <span className="dim-text">&amp; hard work</span>
+                Results-driven operations,{' '}
+                <span className="dim-text">detail-oriented marketing</span>
               </h2>
             </Reveal>
 
-            <div className="about__body" style={{ marginTop: 22 }}>
+            <Reveal delay={0.1}>
+              <div className="duo__actions" style={{ marginTop: 28 }}>
+                <button
+                  type="button"
+                  className="btn btn--solid btn--sm"
+                  onClick={() => onOpen(cvItem, 0)}
+                >
+                  View my CV
+                  <Icon name="arrowRight" size={15} />
+                </button>
+                <a className="btn btn--outline btn--sm" href={profile.cv} download>
+                  <Icon name="download" size={15} />
+                  Download CV
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <div>
+            <div className="about__body">
               <Reveal delay={0.05}>
                 <p>
                   I am a Digital Operations &amp; Marketing Specialist from Butuan City, and a
@@ -64,34 +78,6 @@ export function About({ onOpen }: AboutProps) {
                 </p>
               </Reveal>
             </div>
-
-            <Reveal delay={0.2}>
-              <dl className="facts">
-                {quickFacts.map((fact) => (
-                  <div className="fact" key={fact.label}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="duo__actions" style={{ marginTop: 26 }}>
-                <button
-                  type="button"
-                  className="btn btn--solid btn--sm"
-                  onClick={() => onOpen(cvItem, 0)}
-                >
-                  View my CV
-                  <Icon name="arrowRight" size={15} />
-                </button>
-                <a className="btn btn--outline btn--sm" href={profile.cv} download>
-                  <Icon name="download" size={15} />
-                  Download CV
-                </a>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>

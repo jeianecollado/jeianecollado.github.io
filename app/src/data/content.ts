@@ -67,18 +67,6 @@ export interface SocialLink {
   icon: string
 }
 
-const BIRTHDAY = new Date(2003, 11, 15)
-
-/** Age today, so the site never goes stale on a birthday. */
-function ageOn(today: Date) {
-  let age = today.getFullYear() - BIRTHDAY.getFullYear()
-  const hadBirthday =
-    today.getMonth() > BIRTHDAY.getMonth() ||
-    (today.getMonth() === BIRTHDAY.getMonth() && today.getDate() >= BIRTHDAY.getDate())
-  if (!hadBirthday) age -= 1
-  return age
-}
-
 export const profile: Profile = {
   name: 'Jeiane Collado',
   firstName: 'Jeiane',
@@ -249,12 +237,6 @@ export const tech: string[] = [
   'HTML / CSS',
 ]
 
-export const quickFacts: { label: string; value: string }[] = [
-  { label: 'Birthday', value: '15 December 2003' },
-  { label: 'Age', value: String(ageOn(new Date())) },
-  { label: 'Degree', value: 'BS Information Systems' },
-  { label: 'Based in', value: 'Butuan City, PH' },
-]
 
 /** Big Five personality report, from the portfolio. Percentiles. */
 export const personality: { trait: string; value: number; note: string }[] = [
