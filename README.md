@@ -4,7 +4,12 @@ The personal site and portfolio of **Jeiane Collado** — Digital Operations &
 Marketing Specialist (GoHighLevel, automation, design, video, social and email),
 BS Information Systems, Caraga State University, Butuan City.
 
-Live at <https://jeianecollado.github.io>
+Live at <https://jeianecollado.github.io> (GitHub Pages) and
+<https://jeiane-collado.vercel.app> (Vercel).
+
+Vercel builds from source: its project  has the root directory
+set to , so every push to  runs  there and deploys
+. GitHub Pages serves the committed build at the repo root instead.
 
 ---
 
