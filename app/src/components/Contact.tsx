@@ -25,8 +25,7 @@ export function Contact() {
       <div className="shell">
         <Reveal>
           <h2>
-            Ready to <span className="fade-text">build</span>
-            <span className="dim-text"> ?</span>
+            Ready to <span className="fade-text">build?</span>
           </h2>
           <p>
             A CRM that needs untangling, a content calendar that needs filling, or a role for a

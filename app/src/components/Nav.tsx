@@ -63,12 +63,9 @@ export function Nav({ active }: NavProps) {
           </nav>
 
           <div className="nav__right">
-            <a className="btn btn--ghost btn--sm" href={`mailto:${profile.email}`}>
-              Email me
-            </a>
-            <a className="btn btn--solid btn--sm" href="#contact">
-              Let&rsquo;s talk
-              <Icon name="arrowRight" size={15} />
+            <a className="btn btn--solid btn--sm" href={profile.cv} download>
+              <Icon name="download" size={15} />
+              Download CV
             </a>
 
             <button
@@ -114,11 +111,12 @@ export function Nav({ active }: NavProps) {
 
               <a
                 className="btn btn--solid drawer__cta"
-                href={`mailto:${profile.email}`}
+                href={profile.cv}
+                download
                 onClick={() => setOpen(false)}
               >
-                Email me
-                <Icon name="arrowRight" size={15} />
+                <Icon name="download" size={15} />
+                Download CV
               </a>
             </nav>
           </motion.div>

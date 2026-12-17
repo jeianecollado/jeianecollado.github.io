@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { profile } from '../data/content'
+import { profile, socials } from '../data/content'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { CodeEditor } from './CodeEditor'
 import { Icon } from './Icon'
@@ -17,30 +17,35 @@ export function Hero() {
       <div className="shell hero__inner hero__grid">
         <div className="hero__copy">
           <motion.p
-            className="pill"
+            className="eyebrow"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3, ease }}
           >
-            <span className="pill__dot" />
-            {profile.badge}
+            Hello!
           </motion.p>
 
           <h1 className="hero__title">
-            {profile.headline.map((line, index) => (
-              <span className="hero__line" key={line}>
-                <motion.span
-                  style={{ display: 'block' }}
-                  className={index === 1 ? 'fade-text' : undefined}
-                  initial={{ y: '108%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.95, delay: 0.4 + index * 0.1, ease }}
-                >
-                  {line}
-                </motion.span>
-              </span>
-            ))}
+            <span className="hero__line">
+              <motion.span
+                style={{ display: 'block' }}
+                initial={{ y: '108%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.95, delay: 0.4, ease }}
+              >
+                I&rsquo;m <span className="grad-text">{profile.name}</span>
+              </motion.span>
+            </span>
           </h1>
+
+          <motion.p
+            className="hero__role-title"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6, ease }}
+          >
+            {profile.title}
+          </motion.p>
 
           <motion.p
             className="hero__sub"
@@ -68,33 +73,60 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.92, ease }}
           >
             <motion.a
-              href="#work"
+              href="#contact"
               className="btn btn--solid"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
-              View my work
+              Let&rsquo;s talk
               <Icon name="arrowRight" size={16} />
             </motion.a>
             <motion.a
-              href="#contact"
+              href="#work"
               className="btn btn--outline"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Icon name="mail" size={16} />
-              Get in touch
+              View my work
             </motion.a>
+          </motion.div>
+
+          <motion.div
+            className="hero__socials"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.05 }}
+          >
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                className="social-dot"
+                href={social.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={social.label}
+              >
+                <Icon name={social.icon} size={16} />
+              </a>
+            ))}
+            <a className="social-dot" href={`mailto:${profile.email}`} aria-label="Email">
+              <Icon name="mail" size={16} />
+            </a>
+            <span className="hero__status">
+              <span className="pill__dot" />
+              {profile.badge}
+            </span>
           </motion.div>
         </div>
 
         <motion.div
           className="hero__portrait"
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5, ease }}
         >
-          <div className="about__shot">
+          <span className="hero__blob" aria-hidden="true" />
+          <div className="ring">
             <img src={profile.portrait} alt={profile.name} fetchPriority="high" />
           </div>
         </motion.div>

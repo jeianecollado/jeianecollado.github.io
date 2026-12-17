@@ -93,14 +93,20 @@ the git history, and the full design notes are in [`app/README.md`](app/README.m
 
 ## Page structure
 
+The look is a deep navy background with a cyan → blue → violet gradient for
+accents (headings, buttons, progress bars, icon circles). Colours and fonts
+(Poppins for headings, Inter for body text) are tokens at the top of
+`app/src/index.css`; the theme rules are the last block in that file.
+
 | Section | What it holds |
 |---|---|
-| Hero | Two-tone headline, live badge, two CTAs, and a code-editor mock of a GoHighLevel workflow |
+| Hero | "Hello! I'm Jeiane Collado", role, intro, CTAs, social icons and availability badge beside the graduation portrait in a glowing gradient ring, then a code-editor mock of a GoHighLevel workflow |
+| About | "About me" heading, CV view/download, bio and three stat tiles |
 | Services | CRM & automation, design & video, and social & email cards with animated widgets |
-| Toolkit | A terminal window that prints skill levels, with typing-speed and internet float cards |
-| Portfolio | Piedmont featured case study, then 22 client/project collections filterable by discipline: images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox |
+| Toolkit | "Technical skills & expertise": two-column skill cards with icons, gradient bars and percentages |
 | Experience | Work-experience card with CV bullets, and the Caraga State University card |
-| About | Portrait, bio, quick facts, CV view/download, Big Five results, remote setup, "works with" row |
+| Portfolio | Piedmont featured case study, then 22 client/project collections filterable by discipline (tabs switch on hover): images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox |
+| More about me | Big Five results, remote setup, "works with" row |
 | Contact | Closing headline and an email field that hands off to the visitor's mail client |
 
 Reduced motion, keyboard navigation and a print stylesheet are all supported.

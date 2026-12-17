@@ -75,7 +75,7 @@ export const profile: Profile = {
   badge: 'Open to remote roles & freelance clients',
   headline: ['Systems that run.', 'Content that sells.'],
   intro:
-    'Digital Operations & Marketing Specialist. I run GoHighLevel CRMs, build the automations behind them, and make the graphics, videos, emails and social content that fill the pipeline.',
+    'I run GoHighLevel CRMs, build the automations behind them, and make the graphics, videos, emails and social content that fill the pipeline.',
   roles: [
     'GoHighLevel Specialist',
     'Workflow Automation',
@@ -155,26 +155,15 @@ export const capabilities: Capability[] = [
   },
 ]
 
-/** Lines for the terminal mock in the skills section. */
-export const terminal = {
-  title: 'zsh — jeiane@butuan',
-  lines: [
-    { kind: 'prompt', text: 'whoami' },
-    { kind: 'out', text: 'jeiane collado — digital operations & marketing specialist' },
-    { kind: 'prompt', text: 'cat toolkit.txt --with-levels' },
-  ] as { kind: 'prompt' | 'out' | 'ok' | 'warn'; text: string }[],
-  done: '100+ pieces in the portfolio below · 60 WPM at 100% accuracy',
-}
-
-export const skills: { name: string; level: number; blurb: string }[] = [
-  { name: 'GoHighLevel', level: 92, blurb: 'CRM, pipelines, forms, calendars, workflows and email builder.' },
-  { name: 'Canva / Design', level: 92, blurb: 'Social graphics, flyers, carousels and brand kits.' },
-  { name: 'Social Media', level: 88, blurb: 'Calendars, scheduling, stories and community.' },
-  { name: 'Email Marketing', level: 86, blurb: 'Newsletters, events, nurture and reactivation.' },
-  { name: 'Automation', level: 84, blurb: 'GHL workflows, n8n, webhooks and Voice AI.' },
-  { name: 'Video Editing', level: 82, blurb: 'CapCut and Premiere Pro short-form edits and ads.' },
-  { name: 'Bookkeeping', level: 80, blurb: 'Organised records and accurate transaction logs.' },
-  { name: 'Web Building', level: 80, blurb: 'Landing pages, funnels, WordPress, HTML and CSS.' },
+export const skills: { name: string; level: number; blurb: string; icon: string }[] = [
+  { name: 'GoHighLevel', level: 92, icon: 'layers', blurb: 'CRM, pipelines, forms, calendars, workflows and email builder.' },
+  { name: 'Canva / Design', level: 92, icon: 'pen', blurb: 'Social graphics, flyers, carousels and brand kits.' },
+  { name: 'Social Media', level: 88, icon: 'megaphone', blurb: 'Calendars, scheduling, stories and community.' },
+  { name: 'Email Marketing', level: 86, icon: 'mail', blurb: 'Newsletters, events, nurture and reactivation.' },
+  { name: 'Automation', level: 84, icon: 'workflow', blurb: 'GHL workflows, n8n, webhooks and Voice AI.' },
+  { name: 'Video Editing', level: 82, icon: 'film', blurb: 'CapCut and Premiere Pro short-form edits and ads.' },
+  { name: 'Bookkeeping', level: 80, icon: 'table', blurb: 'Organised records and accurate transaction logs.' },
+  { name: 'Web Building', level: 80, icon: 'code', blurb: 'Landing pages, funnels, WordPress, HTML and CSS.' },
 ]
 
 export const records: Record[] = [

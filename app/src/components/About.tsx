@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { personality, profile, setup, tech } from '../data/content'
-import { personalityReport, setupShots } from '../data/portfolio'
+import { personalityReport, setupShots, totals } from '../data/portfolio'
 import type { LightboxItem } from './Lightbox'
 import { Icon } from './Icon'
 import { Reveal } from './Reveal'
@@ -10,6 +10,17 @@ interface AboutProps {
 }
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+/** The stat tiles under the bio. Counts come from the portfolio itself. */
+const stats = [
+  {
+    icon: 'briefcase',
+    value: `${Math.max(2, new Date().getFullYear() - 2024)}+`,
+    label: 'Years remote experience',
+  },
+  { icon: 'folder', value: `${Math.floor(totals.pieces / 10) * 10}+`, label: 'Portfolio pieces' },
+  { icon: 'layers', value: `${totals.clients}`, label: 'Projects showcased' },
+]
 
 export function About({ onOpen }: AboutProps) {
   const cvItem: LightboxItem[] = [
@@ -28,7 +39,7 @@ export function About({ onOpen }: AboutProps) {
         <div className="shell about-intro">
           <div>
             <Reveal>
-              <span className="mono-label">Who I am</span>
+              <span className="mono-label">About me</span>
               <h2 style={{ fontSize: 'clamp(2rem, 4.4vw, 3.1rem)', marginTop: 16 }}>
                 Results-driven operations,{' '}
                 <span className="dim-text">detail-oriented marketing</span>
@@ -78,6 +89,22 @@ export function About({ onOpen }: AboutProps) {
                 </p>
               </Reveal>
             </div>
+
+            <Reveal delay={0.2}>
+              <div className="stats">
+                {stats.map((stat) => (
+                  <div className="stat" key={stat.label}>
+                    <span className="stat__icon">
+                      <Icon name={stat.icon} size={18} />
+                    </span>
+                    <span>
+                      <strong>{stat.value}</strong>
+                      <small>{stat.label}</small>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
