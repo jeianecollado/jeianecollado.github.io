@@ -268,4 +268,9 @@ export const socials: SocialLink[] = [
     href: 'https://www.instagram.com/jeianezachcollado/?hl=en',
     icon: 'instagram',
   },
+  {
+    label: 'WhatsApp',
+    href: 'https://wa.me/639518806696',
+    icon: 'whatsapp',
+  },
 ]
