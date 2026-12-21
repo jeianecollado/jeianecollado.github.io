@@ -36,7 +36,7 @@ export function Records() {
 
                 <h3>{record.school}</h3>
                 <p className="record__stage">{record.stage}</p>
-                <p>{record.note}</p>
+                <p style={{ whiteSpace: 'pre-line' }}>{record.note}</p>
 
                 {record.bullets && (
                   <ul className="record__list">

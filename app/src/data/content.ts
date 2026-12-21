@@ -193,7 +193,12 @@ export const records: Record[] = [
     stage: 'College',
     school: 'Caraga State University',
     period: '2022 — 2026',
-    note: 'Bachelor of Science in Information Systems, Ampayon, Butuan City. Academic Achiever every year from 2022 to 2026.',
+    note: [
+      'Bachelor of Science in Information Systems',
+      'Ampayon, Butuan City',
+      'Academic Achiever every year from 2022 to 2026.',
+      'Civil Service Professional Passer',
+    ].join('\n'),
     tags: ['ACADEMIC ACHIEVER', 'BS IS'],
   },
 ]
