@@ -97,16 +97,6 @@ export function Hero() {
                 View my work
                 <Icon name="external" size={15} />
               </motion.a>
-              <motion.a
-                href={profile.cv}
-                download
-                className="btn btn--outline"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Download CV
-                <Icon name="download" size={15} />
-              </motion.a>
             </motion.div>
 
             <motion.a

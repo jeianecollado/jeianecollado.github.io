@@ -105,7 +105,7 @@ theme rules are the last block in that file ("THEME v2 — teal glass").
 
 | Section | What it holds |
 |---|---|
-| Hero | One glass panel: availability badge, "Hi, I'm Jeiane Collado", role, intro, View my work / Download CV, scroll cue; portrait (`app/public/img/jeiane-barong.jpg`) with a stat card (years, pieces, projects, countries) and square social buttons. A code-editor mock of a GoHighLevel workflow follows |
+| Hero | One glass panel: availability badge, "Hi, I'm Jeiane Collado", role, intro, View my work button, scroll cue; portrait (`app/public/img/jeiane-barong.jpg`) with a stat card (years, pieces, projects, countries) and square social buttons. A code-editor mock of a GoHighLevel workflow follows |
 | About | Graduation photo (`jeiane-graduation.jpg`) in a glowing frame, beside the "About me" heading, CV view/download and bio |
 | Services | CRM & automation, design & video, and social & email cards with animated widgets |
 | Toolkit | "Skills & tools": four-across skill tiles with icon, level word (Expert/Advanced), percentage and bar |
