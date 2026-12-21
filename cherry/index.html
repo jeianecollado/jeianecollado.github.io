@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cherry Pink C. Morado | Marketing Management Graduate</title>
-<meta name="description" content="Cherry Pink C. Morado: Cum Laude BSBA Marketing Management graduate with hands-on experience in finance records, recruitment, billing and collections, email marketing, graphics and automation.">
+<meta name="description" content="Cherry Pink C. Morado: Cum Laude BSBA Marketing Management graduate with hands-on experience in finance records, recruitment, billing and collections, and social media posting.">
 <meta name="theme-color" content="#b48cb8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23b48cb8'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia' font-style='italic'>C</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +274,11 @@ section{padding:90px 0 0}
 
 /* ---------- traits ---------- */
 .traits{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.traits.one{grid-template-columns:1fr}
+.traits.one .tcard{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.traits.one .tcard > .kicker,.traits.one .tcard > h3,.traits.one .tcard > p{grid-column:1/-1}
+.traits.one .trow:nth-last-of-type(2){border-bottom:0}
+@media (max-width:900px){.traits.one .tcard{grid-template-columns:1fr}.traits.one .trow:nth-last-of-type(2){border-bottom:1px solid var(--line)}}
 .tcard{padding:32px}
 .tcard h3{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--ink);margin:8px 0 6px}
 .tcard > p{font-size:13.5px;margin-bottom:18px}
@@ -481,13 +486,12 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
           <ul class="stats">
             <li><span class="ic"><svg><use href="#cap"/></svg></span><div><b>Cum Laude</b><small>BSBA Marketing, RTU</small></div></li>
             <li><span class="ic"><svg><use href="#brief"/></svg></span><div><b><span class="count" data-to="2">0</span></b><small>On-the-job roles</small></div></li>
-            <li><span class="ic"><svg><use href="#folder"/></svg></span><div><b><span class="count" data-to="33">0</span>+</b><small>Portfolio pieces</small></div></li>
+            <li><span class="ic"><svg><use href="#star"/></svg></span><div><b><span class="count" data-to="4">0</span> yrs</b><small>Academic Achiever</small></div></li>
             <li><span class="ic"><svg><use href="#users"/></svg></span><div><b><span class="count" data-to="3">0</span></b><small>Leadership roles</small></div></li>
           </ul>
           <div class="socials">
             <a href="mailto:cherrypinkmorado@gmail.com" aria-label="Email"><svg><use href="#mail"/></svg></a>
             <a href="tel:+639690324830" aria-label="Call"><svg><use href="#phone"/></svg></a>
-            <a href="https://drive.google.com/drive/folders/109t4eCYED7td9A1kZ94T8w9cSjbEWY9I" target="_blank" rel="noopener" aria-label="Portfolio on Google Drive"><svg><use href="#drive"/></svg></a>
           </div>
         </div>
       </div>
@@ -503,7 +507,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
         <div>&nbsp;&nbsp;soa-records/</div>
         <div>▾ marketing</div>
         <div>&nbsp;&nbsp;job-posts/</div>
-        <div>&nbsp;&nbsp;email-campaigns/</div>
+        <div>&nbsp;&nbsp;applicants/</div>
         <div>&nbsp;&nbsp;graphics/</div>
       </div>
       <div class="todo">
@@ -578,23 +582,17 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
         <p>Answering applicant questions and guiding them through every step of the application process.</p>
         <div class="chips"><span class="chip">Applicants</span><span class="chip">Hiring</span></div>
       </article>
-      <article class="panel svc w2 reveal">
+      <article class="panel svc w3 reveal">
         <span class="ic"><svg><use href="#mega"/></svg></span>
         <h3>Social Media Posting</h3>
         <p>Creating, editing and managing job postings and page content on Facebook.</p>
-        <div class="chips"><span class="chip">Facebook</span><span class="chip">Copy</span></div>
+        <div class="chips"><span class="chip">Facebook</span><span class="chip">Copy</span><span class="chip">Hiring posts</span></div>
       </article>
-      <article class="panel svc w2 reveal d1">
-        <span class="ic"><svg><use href="#mail"/></svg></span>
-        <h3>Email Marketing</h3>
-        <p>Newsletter and promotional email layouts, including real-estate campaigns.</p>
-        <div class="chips"><span class="chip">Newsletters</span><span class="chip">Real estate</span></div>
-      </article>
-      <article class="panel svc w2 reveal d2">
+      <article class="panel svc w3 reveal d1">
         <span class="ic"><svg><use href="#pen"/></svg></span>
-        <h3>Graphics &amp; Automation</h3>
-        <p>Social graphics and real-estate creatives, plus funnel maps and workflow builds.</p>
-        <div class="chips"><span class="chip">Graphics</span><span class="chip">Funnels</span><span class="chip">n8n</span></div>
+        <h3>Marketing Graphics</h3>
+        <p>Real estate listing graphics and promotional visuals, grounded in a Marketing Management degree.</p>
+        <div class="chips"><span class="chip">Real estate</span><span class="chip">Social graphics</span></div>
       </article>
     </div>
   </div>
@@ -642,7 +640,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
     </div>
     <div class="marquee reveal" aria-hidden="true">
       <div class="marquee-track" id="marquee">
-        <span>Marketing Management</span><span>Statements of Account</span><span>Official Receipts</span><span>Billing &amp; Collections</span><span>Recruitment</span><span>Facebook Pages</span><span>Email Marketing</span><span>Graphic Design</span><span>Funnelytics</span><span>n8n</span><span>Voice AI</span>
+        <span>Marketing Management</span><span>Statements of Account</span><span>Official Receipts</span><span>Billing &amp; Collections</span><span>Recruitment</span><span>Facebook Pages</span><span>Marketing Graphics</span><span>Client Coordination</span><span>Record-Keeping</span>
       </div>
     </div>
   </div>
@@ -727,19 +725,16 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
     <div class="head reveal">
       <span class="kicker"><svg><use href="#spark"/></svg>Portfolio</span>
       <h2 class="title">Selected <span class="script">work</span></h2>
-      <p class="sub"><span id="pcount">33</span> pieces across emails, graphics and automations, pulled straight from my Google Drive. Click any piece to view it full size.</p>
+      <p class="sub">Real estate marketing pieces from my Google Drive. Click any piece to view it full size.</p>
     </div>
     <div class="filters reveal" id="filters"></div>
     <div class="colls" id="colls"></div>
-    <div class="reveal" style="margin-top:26px;text-align:center">
-      <a class="btn btn-line" href="https://drive.google.com/drive/folders/109t4eCYED7td9A1kZ94T8w9cSjbEWY9I" target="_blank" rel="noopener">Open the full Drive portfolio <svg><use href="#arrow"/></svg></a>
-    </div>
   </div>
 </section>
 
 <!-- ================= TRAITS ================= -->
 <section>
-  <div class="wrap traits">
+  <div class="wrap traits one">
     <article class="panel tcard reveal">
       <span class="kicker"><svg><use href="#spark"/></svg>Beyond the classroom</span>
       <h3>Leadership &amp; honors</h3>
@@ -748,15 +743,6 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
       <div class="trow"><span class="ic"><svg><use href="#coins"/></svg></span><div><small>2024 – 2025</small><b>Finance &amp; Audit Committee</b></div><div class="val">JMA</div></div>
       <div class="trow"><span class="ic"><svg><use href="#mega"/></svg></span><div><small>2022 – 2026</small><b>Junior Marketing Association</b></div><div class="val">Member</div></div>
       <div class="trow"><span class="ic"><svg><use href="#users"/></svg></span><div><small>2022 – 2024</small><b>Peer Facilitator, Finance Committee</b></div><div class="val">Member</div></div>
-    </article>
-    <article class="panel tcard reveal d1">
-      <span class="kicker"><svg><use href="#spark"/></svg>Remote-ready</span>
-      <h3>My work setup</h3>
-      <p>Tested and documented, so a remote employer has nothing to worry about.</p>
-      <div class="trow"><span class="ic"><svg><use href="#wifi"/></svg></span><div><small>Internet</small><b>Fibre · 10 ms ping</b></div><div class="val">288 / 297 <small>Mbps</small></div></div>
-      <div class="trow"><span class="ic"><svg><use href="#key"/></svg></span><div><small>Typing</small><b>100% accuracy</b></div><div class="val">60 <small>WPM</small></div></div>
-      <div class="trow"><span class="ic"><svg><use href="#cpu"/></svg></span><div><small>Workstation</small><b>Ryzen 5 3400G · Windows 11 Pro</b></div><div class="val">16 <small>GB</small></div></div>
-      <div class="hero-actions" style="margin-top:18px"><button class="btn btn-line btn-sm" data-open-coll="specs">See the test results</button></div>
     </article>
   </div>
 </section>
@@ -827,21 +813,10 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
 /* ---------- portfolio data (from the Google Drive folder) ---------- */
 const DRIVE = "https://drive.google.com/drive/folders/";
 const COLLS = [
-  {id:"email",cat:"Email marketing",title:"Email campaigns",desc:"Newsletter and promotional emails, from mentor spotlights to real-estate campaigns, laid out for clear reading and a single call to action.",folder:"1N-2D6287d63zEk9_cCz8LGylBCyuuISL",
-   items:[["Email 1","118pQQJYPm4nMt55cn4V5GEfbPiD3DcTd"],["Email 2","1YnyGjERyQBzZlMq_zYzGDCAsmu9YpbND"],["Email 3","16h6TB6hciqdJBuPLPCKAAJmZjzdVS_Bk"],["Email 4","1NnKjU4u2mF6ivvBD8023tKgWA-bQ4UEk"],["Email 5","1yBVAOX6F8tMAb-Pg2brqVQx8AAyTDpGa"],["Real estate email","1z4p_tapL0ts5MtZEkZNL8xogqWNITgml"]]},
-  {id:"graphics",cat:"Graphic design",title:"Social &amp; brand graphics",desc:"Product, lifestyle and social graphics in a consistent visual language.",folder:"1AzS3pwDNUVSR1Yys0kcKek4xLgd2RBCF",
-   items:[["Graphic 6","1SEsTd49Sx2OEeN1nfqpdJZb8m32-eSHB"],["Graphic 7","1hPMjYf0-UJI2_mE9XPKqbqZZL5Stsbpn"],["W2","1Obgkz-uVDNbE39qNIK1F2k1yMlBOghJx"]]},
-  {id:"realestate",cat:"Graphic design",title:"Real estate creatives",desc:"Listing graphics, layout variations and social posts for real-estate marketing.",folder:"157DmvveWs674_rbfwEIyLMAGSvZ1JG5U",
-   items:[["Real estate graphic 1","1cKiUktp7LqdtSr-PK666qML04mqfHoCX"],["Real estate graphic 2","1uB2bTv6tY-GOREUnaIy-_ujjUm_giPlS"],["Real estate graphic 3","1bfDI_B5USOoZm3GDcI-3B2IBU_WBQBdR"],["Variation 1","1ifeXfujH59HKkUXpt6eiERvjlwm4LsEt"],["Variation 2","11-pZTVmqSndmj-f8OlOy14i8hSvhhw9C"],["Social media post","1sZvyQOyv_QW3hvfu2sPLgm5n7FoLGIeT"]]},
-  {id:"video",cat:"Video editing",title:"Video editing",desc:"Short-form edits and video work, viewable in the Drive folder.",folder:"1qrY_zH7oPeVdkTelkBrti8BTM_h7nl6E",items:[]},
-  {id:"funnel",cat:"Automation",title:"Funnelytics sales-process map",wide:true,desc:"An end-to-end sales process mapped in Funnelytics: traffic sources, webinar and 3-day event paths, closer stage and operations handoff.",folder:"1ya8_AXVmCLDpZH__EdVig5ja8Qi89kUl",
-   items:[["Funnel map 1","1LoR4uOey-z6vJLdtWZscEBfkhdOTl2_Q"],["Funnel map 2","15Hq4NWY7rnkkDDA5oCUv_fdLbD4X6g3D"],["Funnel map 3","1S1w1hn20PgmhRu3-mbiUykx8l0gGcQqb"],["Funnel map 4","1432B3jxf_9g4GNYydX_wFbN2noWCx5S4"],["Funnel map 5","140PxjcJMRKYQRKlycl-QrYw0H2nmYzIU"],["Funnel map 6","1kUBkVB0qL26azQOc0r_JaU_mHFD76WxN"],["Funnel map 7","105qIC5hpG4GTOjsQYrJ9evY3aEQFwYSj"],["Funnel map 8","1LlL7ySCIa842XSuTFevzO-kmMBlkZrwY"]]},
-  {id:"n8n",cat:"Automation",title:"n8n workflow projects",desc:"Workflow automations built in n8n.",folder:"1TTkri1gpcLX-r0VXts9qbwU8ytXV9c4J",
-   items:[["n8n project 1","1Ai888QgDDTsdrllFQVxuqvAI8l_ejao1"],["n8n project 2","1SRuKZmCavL63bZ6hAW-0G5O0uEBlqlJs"],["n8n project 3","13MO_6-cge0i8XDjqMGCaLK0gtyZW9lQV"],["n8n project 4","1wMRtaJicqt-Tbu_A7cH_dXDZgd_uOV7G"],["n8n project 5","1jrazXdN2bd6l5GQqrFcGmXRcZzs63qhU"],["n8n project 6","10Xmo0Uz_MNQhkLkdBihi4m6_GGtUrnOq"]]},
-  {id:"voice",cat:"Automation",title:"Lead qualification Voice AI",desc:"Voice AI scripts and documentation for qualifying real-estate leads.",folder:"1ImJV-A020rYytWDlE_5ndlPpxfCfuRrg",
-   items:[["Real estate script","12bQc4P2pxE5pFyNI9sEaAFUbJvxm87oN"],["Real estate script 2","1oTxNFZn_tTDJyWfJVUUSQOJ_zOX1B6ja"],["SYNCivate AI","1sM8G3S6kcVuZI-Fo55DVsW22EQnZOPxp"],["Prompt notes","1V3OPBtMcQ6FwYiPggivgLitLyKYUEHsN"]]},
-  {id:"specs",cat:"Remote setup",title:"Computer &amp; connection tests",hidden:true,desc:"Speed test, typing test and workstation specs.",folder:"1SB2s7S-BP_yB9OR6H1JTCH8t1fRPVbAN",
-   items:[["Internet speed test","1tEaFwdES5MbQ9MimmAk45kcHD5CsYw9Y"],["Typing speed test","1LNie_4Tls5FusqqQA2jFrp6u4JH3lwqt"],["PC specs","1UEBoZ0h0dqsrLu5akaobxltDeLVJP7ZK"]]}
+  {id:"realestate",cat:"Graphic design",title:"Real estate creatives",desc:"Listing graphics for real estate marketing: property photography, clean type and room for the key details.",folder:"1-FOQq9lDWPKl9h_c0fO1EEbNMwM_an3B",
+   items:[["Real estate graphic 1","1cKiUktp7LqdtSr-PK666qML04mqfHoCX"],["Real estate graphic 2","1uB2bTv6tY-GOREUnaIy-_ujjUm_giPlS"],["Real estate graphic 3","1bfDI_B5USOoZm3GDcI-3B2IBU_WBQBdR"]]},
+  {id:"reemail",cat:"Email marketing",title:"Real estate email",desc:"A promotional email built for a real estate campaign.",file:"1z4p_tapL0ts5MtZEkZNL8xogqWNITgml",
+   items:[["Real estate email","1z4p_tapL0ts5MtZEkZNL8xogqWNITgml"]]}
 ];
 const thumb = id => `https://drive.google.com/thumbnail?id=${id}&sz=w600`;
 const preview = id => `https://drive.google.com/file/d/${id}/preview`;
@@ -851,7 +826,7 @@ const collsEl = document.getElementById('colls'), filtersEl = document.getElemen
 const visible = COLLS.filter(c=>!c.hidden);
 const cats = ["All work", ...new Set(visible.map(c=>c.cat))];
 const countFor = cat => visible.filter(c=>cat==="All work"||c.cat===cat).reduce((n,c)=>n+Math.max(c.items.length,0),0);
-document.getElementById('pcount').textContent = countFor("All work");
+
 filtersEl.innerHTML = cats.map((c,i)=>`<button class="filter${i?'':' on'}" data-cat="${c}">${c}<i>${visible.filter(x=>c==="All work"||x.cat===c).length}</i></button>`).join('');
 
 collsEl.innerHTML = visible.map(c=>{
@@ -860,9 +835,9 @@ collsEl.innerHTML = visible.map(c=>{
     `<div class="empty-coll"><svg><use href="#folder"/></svg><div><b style="color:var(--ink);font-weight:500">Watch the edits in Drive</b><br><small>Videos play best in Google Drive.</small></div></div>`;
   const more = c.items.length>SHOW ? `<button class="btn btn-line btn-sm more">Show all ${c.items.length}</button>` : '';
   return `<article class="panel coll${c.wide?' wide':''} reveal" data-cat="${c.cat}" data-id="${c.id}">
-    <div class="coll-head"><div><div class="cat">${c.cat}</div><h3>${c.title}</h3></div><span class="n">${c.items.length?c.items.length+' pieces':'folder'}</span></div>
+    <div class="coll-head"><div><div class="cat">${c.cat}</div><h3>${c.title}</h3></div><span class="n">${c.items.length?c.items.length+(c.items.length>1?' pieces':' piece'):'folder'}</span></div>
     <p>${c.desc}</p>${body}
-    <div class="coll-foot">${more}<a class="btn btn-line btn-sm" href="${DRIVE+c.folder}" target="_blank" rel="noopener">Open folder <svg><use href="#arrow"/></svg></a></div>
+    <div class="coll-foot">${more}<a class="btn btn-line btn-sm" href="${c.file?`https://drive.google.com/file/d/${c.file}/view`:DRIVE+c.folder}" target="_blank" rel="noopener">${c.file?"Open in Drive":"Open folder"} <svg><use href="#arrow"/></svg></a></div>
   </article>`;}).join('');
 
 filtersEl.addEventListener('click',e=>{
@@ -924,7 +899,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ---------- typing ---------- */
-const roles=["Marketing Management graduate","Finance staff & SOA records","Recruitment associate","Collection & credit","Facebook hiring posts","Email marketing","Billing & official receipts"];
+const roles=["Marketing Management graduate","Finance staff & SOA records","Recruitment associate","Collection & credit","Facebook hiring posts","Billing & official receipts"];
 const typed=document.getElementById('typed');let r=0,ch=0,del=false;
 (function type(){const w=roles[r];typed.textContent=w.slice(0,ch);
   if(!del&&ch<w.length){ch++;setTimeout(type,65)}else if(!del){del=true;setTimeout(type,1600)}
