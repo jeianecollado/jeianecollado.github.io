@@ -24,34 +24,35 @@ export function Contact() {
     <section id="contact" className="section section--grid cta">
       <div className="shell">
         <Reveal>
-          <h2>
-            Ready to <span className="fade-text">build?</span>
-          </h2>
-          <p>
-            A CRM that needs untangling, a content calendar that needs filling, or a role for a
-            remote marketing and operations specialist: my inbox is open.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <form className="cta__form" onSubmit={send}>
-            <label htmlFor="from" className="sr-only">
-              Your email address
-            </label>
-            <input
-              id="from"
-              type="email"
-              value={from}
-              onChange={(event) => setFrom(event.target.value)}
-              placeholder="Enter your email address"
-              autoComplete="email"
-            />
-            <button type="submit" className="btn btn--solid btn--sm">
-              Email me
-            </button>
-          </form>
-
-          <p className="cta__note">Opens your mail app · Usually replies within a day</p>
+          <div className="cta__panel">
+            <h2>
+              Let&rsquo;s build something <span className="fade-text">amazing together</span>
+            </h2>
+            <p>
+              A CRM that needs untangling, a content calendar that needs filling, or a role for a
+              remote marketing and operations specialist: my inbox is open.
+            </p>
+            <div>
+              <form className="cta__form" onSubmit={send}>
+                <label htmlFor="from" className="sr-only">
+                  Your email address
+                </label>
+                <input
+                  id="from"
+                  type="email"
+                  value={from}
+                  onChange={(event) => setFrom(event.target.value)}
+                  placeholder="Enter your email address"
+                  autoComplete="email"
+                />
+                <button type="submit" className="btn btn--solid btn--sm">
+                  Get in touch
+                  <Icon name="send" size={14} />
+                </button>
+              </form>
+              <p className="cta__note">Opens your mail app · Usually replies within a day</p>
+            </div>
+          </div>
         </Reveal>
 
         <Reveal delay={0.14}>

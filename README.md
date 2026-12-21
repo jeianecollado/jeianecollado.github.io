@@ -98,20 +98,20 @@ the git history, and the full design notes are in [`app/README.md`](app/README.m
 
 ## Page structure
 
-The look is a deep navy background with a cyan → blue → violet gradient for
-accents (headings, buttons, progress bars, icon circles). Colours and fonts
-(Poppins for headings, Inter for body text) are tokens at the top of
-`app/src/index.css`; the theme rules are the last block in that file.
+The look is "teal glass": a near-black teal background, frosted glass panels
+with thin cyan borders, and a single glowing cyan accent (Inter throughout).
+Colours and fonts are tokens at the top of `app/src/index.css`; the current
+theme rules are the last block in that file ("THEME v2 — teal glass").
 
 | Section | What it holds |
 |---|---|
-| Hero | "Hello! I'm Jeiane Collado", role, intro, CTAs, social icons and availability badge beside a portrait (`app/public/img/jeiane-barong.jpg`) in a glowing gradient ring, then a code-editor mock of a GoHighLevel workflow |
-| About | Graduation photo (`jeiane-graduation.jpg`) in a gradient frame, beside the "About me" heading, CV view/download, bio and three stat tiles |
+| Hero | One glass panel: availability badge, "Hi, I'm Jeiane Collado", role, intro, View my work / Download CV, scroll cue; portrait (`app/public/img/jeiane-barong.jpg`) with a stat card (years, pieces, projects, countries) and square social buttons. A code-editor mock of a GoHighLevel workflow follows |
+| About | Graduation photo (`jeiane-graduation.jpg`) in a glowing frame, beside the "About me" heading, CV view/download and bio |
 | Services | CRM & automation, design & video, and social & email cards with animated widgets |
-| Toolkit | "Technical skills & expertise": two-column skill cards with icons, gradient bars and percentages |
+| Toolkit | "Skills & tools": four-across skill tiles with icon, level word (Expert/Advanced), percentage and bar |
 | Experience | Work-experience card with CV bullets, and the Caraga State University card |
 | Portfolio | 22 client/project collections filterable by discipline (tabs switch on hover): images, videos, email designs, workflow screenshots, spreadsheet previews and downloads, all opening in a lightbox; then the Piedmont featured case study |
 | More about me | Big Five results, remote setup, "works with" row |
-| Contact | Closing headline and an email field that hands off to the visitor's mail client |
+| Contact | "Let's build something amazing together" glass banner with an email field that hands off to the visitor's mail client; footer with a Back to top link |
 
 Reduced motion, keyboard navigation and a print stylesheet are all supported.

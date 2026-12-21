@@ -106,6 +106,18 @@ const paths: Record<string, JSX.Element> = {
   facebook: (
     <path d="M13.6 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.8V3.6a21 21 0 0 0-2.4-.12c-2.4 0-4 1.45-4 4.12V9.9H7.7V13h2.7v8Z" />
   ),
+  send: (
+    <>
+      <path d="M21 3 10.2 13.8" />
+      <path d="M21 3 14.4 21l-4.2-7.2L3 9.6z" />
+    </>
+  ),
+  mouse: (
+    <>
+      <rect x="6.5" y="3" width="11" height="18" rx="5.5" />
+      <path d="M12 7v3" />
+    </>
+  ),
   whatsapp: (
     <>
       <path d="M3.6 20.4l1.25-4.1a8.6 8.6 0 1 1 3.05 3.05z" />

@@ -63,9 +63,9 @@ export function Nav({ active }: NavProps) {
           </nav>
 
           <div className="nav__right">
-            <a className="btn btn--solid btn--sm" href={profile.cv} download>
-              <Icon name="download" size={15} />
-              Download CV
+            <a className="btn btn--outline btn--sm nav__cta" href="#contact">
+              Let&rsquo;s talk
+              <Icon name="send" size={15} />
             </a>
 
             <button

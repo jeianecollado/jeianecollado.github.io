@@ -52,7 +52,12 @@ export function Footer() {
           <span>
             © {year} {profile.name}
           </span>
-          <span>React · TypeScript · Framer Motion</span>
+          <a className="footer__top-link" href="#home">
+            <span className="footer__top-icon">
+              <Icon name="arrowUp" size={14} />
+            </span>
+            Back to top
+          </a>
         </div>
       </div>
     </footer>
